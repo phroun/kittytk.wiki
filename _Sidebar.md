@@ -25,20 +25,32 @@
 [[Python Client]]
 [[C Client]]
 
-**Trinkets**
+**Application Objects**
 
-[[Button]] · [[Label]] \
+[[MenuBar]] · [[Window]]
+
+**Output Trinkets**
+
+[[Label]] · [[ProgressBar]] \
+[[StatusBar]]
+
+**Input Trinkets**
+
+[[Button]] \
 [[CheckBox]] · [[RadioButton]]  \
-[[ProgressBar]] \
-[[TextInput]] · [[ComboBox]] \
-[[Editor]] \
+[[ListView]] · [[ComboBox]] \
+[[TreeView]] \
+[[TextInput]] · [[Editor]]
+
+**Layout Trinkets**
+
 [[TabTrinket]] \
-[[ListView]] · [[TreeView]] \
-[[Window]] \
 [[Panel]] · [[Separator]] \
 [[Spacer]] · [[Splitter]] \
 [[ScrollArea]] · [[MDIPane]] \
-[[MenuBar]] · [[StatusBar]] \
+
+**Other Trinkets**
+
 [[Desktop]] · [[Dock]]
 
 **Layout Helpers**
