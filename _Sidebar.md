@@ -26,7 +26,7 @@
 
 **Trinkets**
 
-[[Button]] · [[Label]]
+[[Button]] · [[Label]] %%
 
 [[CheckBox]] · [[RadioButton]]
 
