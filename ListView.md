@@ -17,7 +17,7 @@ l=new listview children={
 <!-- ktkdoc:props listview -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `alternate_rows` | flag | `false` | Shade alternate rows. |
+| `alternate_rows` | flag | `false` | Ledger-band non-selected rows. Same switch as ledger; prefer ledger. |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected row index (-1 = none). |
 <!-- /ktkdoc -->
@@ -115,9 +115,21 @@ It takes focus by Tab and by click.
 
 ## Appearance
 
-`alternate_rows` shades every other row. `ledger` is the same idea in the
-ledger colors, applied to non-selected rows — the green-bar look. They are
-independent; setting both is not obviously useful.
+**`ledger` and `alternate_rows` are the same switch.** Either one bands the
+non-selected rows in the scheme's ledger colors — the green-bar look — and
+the selection keeps its own colors either way.
+
+They are not two features that combine. They write the same state, so the
+last one written wins:
+
+```
+new listview ledger !alternate_rows children={new item caption="A"}
+  ->  banding off
+```
+
+**Prefer `ledger`.** It is the name [TreeView](TreeView) uses, and the only
+one of the two that says what the banding looks like. `alternate_rows` is
+kept so existing scripts keep working.
 
 ## See also
 

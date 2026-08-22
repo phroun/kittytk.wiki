@@ -39,9 +39,9 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[TabTrinket]]
 
-[[ListView]] | [[TreeView]]
+[[Panel]] | [[Separator]] | [[Spacer]]
 
-[[Spacer]]
+[[ListView]] | [[TreeView]]
 
 [[Splitter]]
 

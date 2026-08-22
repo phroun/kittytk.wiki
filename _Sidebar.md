@@ -36,6 +36,7 @@
 [[Editor]] \
 [[TabTrinket]] \
 [[ListView]] · [[TreeView]] \
+[[Panel]] · [[Separator]]
 [[Spacer]] · [[Splitter]] \
 [[ScrollArea]] · [[MDIPane]] \
 [[MenuBar]] · [[StatusBar]] \
