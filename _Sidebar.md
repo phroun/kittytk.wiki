@@ -27,7 +27,7 @@
 
 **Application Objects**
 
-[[MenuBar]] · [[Window]]
+[[Application]] · [[MenuBar]] · [[Window]]
 
 **Output Trinkets**
 
