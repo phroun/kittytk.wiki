@@ -25,6 +25,8 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[Protocol Overview]] | [[Object Model]] | [[Properties and Values]] | [[Events]]
 
+[[Templates and Aliases]]
+
 [[Common Properties]] | [[Introspection]] | [[Transports and Security]]
 
 [[Go Client]] | [[Python Client]] | [[C Client]]

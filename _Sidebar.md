@@ -14,6 +14,7 @@
 [[Object Model]]
 [[Properties and Values]]
 [[Events]]
+[[Templates and Aliases]]
 [[Common Properties]]
 [[Introspection]]
 [[Transports and Security]]

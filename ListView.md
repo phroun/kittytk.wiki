@@ -1,0 +1,126 @@
+**Wire name** `listview`
+
+A single-column list of selectable rows.
+
+```
+l=new listview children={
+	new item caption="Alpha"
+	new item caption="Beta"
+	new item caption="Gamma"
+} selected=0
+```
+
+---
+
+## Properties
+
+<!-- ktkdoc:props listview -->
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `alternate_rows` | flag | `false` | Shade alternate rows. |
+| `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
+| `selected` | int | `-1` | Selected row index (-1 = none). |
+<!-- /ktkdoc -->
+
+Plus the [common properties](Common-Properties).
+
+Rows are children of the shared virtual `item` type, whose `caption` is the
+row text. The same `item` builds a [TreeView](TreeView) and a
+[ComboBox](ComboBox); nesting items is a tree's business, and a list rejects
+it.
+
+## Events
+
+<!-- ktkdoc:events listview -->
+**`activate`** — A row was activated — double-clicked, or Enter on the selection.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `trinket` | uint | The list's object ID. |
+| `selected` | int | Index of the activated row. |
+
+**`change`** — The selection moved.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `trinket` | uint | The list's object ID. |
+| `selected` | int | Index of the newly selected row, or -1 for none. |
+<!-- /ktkdoc -->
+
+`change` is the selection moving — by arrow key, by click, or by an
+application `set`. `activate` is the user *choosing* a row: double-click, or
+Enter on the selection. A list that opens something wants `activate`; a list
+that drives a detail pane beside it wants `change`.
+
+## Getting `selected` right
+
+`selected` indexes rows that have to exist already, and properties apply in
+the order they are written. Out of order it does **not** error — it quietly
+lands somewhere else:
+
+```
+new listview selected=2 children={new item caption="A"; new item caption="B"; new item caption="C"}
+  ->  selected = 0
+
+new listview children={new item caption="A"; new item caption="B"; new item caption="C"} selected=2
+  ->  selected = 2
+```
+
+Both build the same three rows. Only the second honours the index you asked
+for, and there is no error at build time — just the wrong row highlighted
+later.
+
+Writing `children` first is enough in one statement. Where the same list is
+built more than once, a [template](Templates-and-Aliases) settles it for
+good, because a template's children are applied before any instance's
+properties:
+
+```
+template Sizes=listview children={
+	new item caption="Small"
+	new item caption="Medium"
+	new item caption="Large"
+}
+lv=new Sizes selected=2
+```
+
+The order is now the template's business rather than each caller's.
+
+The same applies to [ComboBox](ComboBox) and [TreeView](TreeView).
+
+## Selection
+
+`-1` means nothing is selected, and an empty list reports `-1`. A client's
+handle mirrors the value, so reading it is local:
+
+```go
+l := ui.ListView("l")
+l.Selected()          // the replica's index
+l.Select(2)           // write through
+l.OnChange(func(i int) { … })
+```
+
+## Keys and mouse
+
+| | Does |
+|---|---|
+| `Up` `Down` | Move the selection. |
+| `Home` `End` | First / last row. |
+| `PageUp` `PageDown` | A screenful. |
+| `Return` | Activate the selection. |
+| Click | Select. |
+| Double-click | Activate. |
+
+It takes focus by Tab and by click.
+
+## Appearance
+
+`alternate_rows` shades every other row. `ledger` is the same idea in the
+ledger colors, applied to non-selected rows — the green-bar look. They are
+independent; setting both is not obviously useful.
+
+## See also
+
+[TreeView](TreeView) — nesting, columns, sorting, in-place editing ·
+[ComboBox](ComboBox) — the same list, collapsed ·
+[Common Properties](Common-Properties)
