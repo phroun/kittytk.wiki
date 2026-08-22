@@ -1,6 +1,6 @@
 # KittyTK Wiki
 
-<img src="https://github.com/phroun/pawscript/wiki/images/PawScript-Dark.jpg" align="left" width="200" alt="PawScript Logo, kitten says pause" />
+<img src="https://github.com/phroun/pawscript/wiki/images/PawScript-Dark.jpg" align="left" width="200" alt="KittyTK Logo" />
 
 A cross-platform, language neutral trinket kit for User Interfaces with equal support at the TUI (console) and GUI level.
 
@@ -17,11 +17,21 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Getting Started
 
+[[Installation]] | [[Building from Source]] | [[Running a Display Host]]
+
+[[Your First Application]] | [[Examples]]
+
 ## Protocol
+
+[[Protocol Overview]] | [[Object Model]] | [[Properties and Values]] | [[Events]]
+
+[[Common Properties]] | [[Introspection]] | [[Transports and Security]]
+
+[[Go Client]] | [[Python Client]] | [[C Client]]
 
 ## Trinkets
 
-[[Label]] | [[CheckBox]] | [[RadioButton]] | [[ProgressBar]]
+[[Button]] | [[Label]] | [[CheckBox]] | [[RadioButton]] | [[ProgressBar]]
 
 [[TextInput]] | [[ComboBox]] | [[Editor]]
 
