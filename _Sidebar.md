@@ -29,7 +29,7 @@
 
 **Application Objects**
 
-[[Application]] · [[MenuBar]] · [[Window]]
+[[Application]] · [[MenuBar]] · [[Window]] · [[MessageBox]]
 
 **Output Trinkets**
 

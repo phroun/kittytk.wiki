@@ -35,7 +35,7 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Application Objects
 
-[[Application]] | [[MenuBar]] | [[Window]]
+[[Application]] | [[MenuBar]] | [[Window]] | [[MessageBox]]
 
 ## Output Trinkets
 
