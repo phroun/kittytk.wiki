@@ -41,6 +41,8 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[Panel]] | [[Separator]] | [[Spacer]]
 
+[[Window]]
+
 [[ListView]] | [[TreeView]]
 
 [[Splitter]]

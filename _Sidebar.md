@@ -34,6 +34,7 @@
 [[Editor]] \
 [[TabTrinket]] \
 [[ListView]] · [[TreeView]] \
+[[Window]] \
 [[Panel]] · [[Separator]] \
 [[Spacer]] · [[Splitter]] \
 [[ScrollArea]] · [[MDIPane]] \
