@@ -50,7 +50,7 @@ anywhere. Everything worth setting is on the `menu`s inside it.
 <!-- ktkdoc:props menu -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `after` | string | — | Place this untagged menu after a well-known slot (e.g. after=file) |
+| `after` | string | — | Place this untagged menu after a well-known slot (e.g. after="file") |
 | `caption` | string | — | Menu title (& marks accelerator) |
 | `wellknown` | string | — | System role tag: app/file/edit/format/view/window/help |
 <!-- /ktkdoc -->
@@ -186,12 +186,12 @@ A tagged item **becomes** the standard one — your `"Cu&t"` with
 `wellknown="cut"` is the Cut command, in the place the platform expects it,
 rather than a second Cut beside it.
 
-`after=` places an untagged menu relative to a tagged slot — `after=file`
+`after=` places an untagged menu relative to a tagged slot — `after="file"`
 puts your menu just past the File menu — so a custom menu can be positioned
 without claiming a role it does not have.
 
 ## See also
 
 [Button](Button) — the other way to raise `command` ·
-[StatusBar](StatusBar) · [Desktop](Desktop) ·
+[StatusBar](StatusBar) ·
 [Templates and Aliases](Templates-and-Aliases) — for repeated menu shapes

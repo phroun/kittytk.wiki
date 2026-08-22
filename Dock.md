@@ -130,5 +130,5 @@ something that is not there.
 ## See also
 
 [MDIPane](MDIPane) — where minimized windows come from ·
-[Window](Window) · [Desktop](Desktop) ·
+[Window](Window) ·
 [Common Properties](Common-Properties)

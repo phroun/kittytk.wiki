@@ -238,4 +238,4 @@ expect to hear about. Update your own state when you send the action.
 
 [Window](Window) — what a pane hosts ·
 [Dock](Dock) — where minimized windows go ·
-[Desktop](Desktop) · [Common Properties](Common-Properties)
+[Common Properties](Common-Properties)
