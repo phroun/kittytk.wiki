@@ -29,6 +29,19 @@ row text. The same `item` builds a [TreeView](TreeView) and a
 [ComboBox](ComboBox); nesting items is a tree's business, and a list rejects
 it.
 
+<!-- ktkdoc:props item -->
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `caption` | string | — | Row or node display text. |
+| `expanded` | flag | `false` | Node expanded (tree nodes). |
+<!-- /ktkdoc -->
+
+`expanded` is there because the type is shared. It means something to a tree
+and nothing to a list, which has no branches to open.
+
+Being virtual, `item` takes none of the [common properties](Common-Properties)
+— there is no `fg` or `stretch` on a row. Colour a list through the list.
+
 ## Events
 
 <!-- ktkdoc:events listview -->

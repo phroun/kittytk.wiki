@@ -340,6 +340,15 @@ tv=new treeview editable children={
 }
 ```
 
+An `option` is a stable key and the text shown for it:
+
+<!-- ktkdoc:props option -->
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `key` | word | — | Stable option key. |
+| `value` | string | — | Displayed option value. |
+<!-- /ktkdoc -->
+
 `enum` takes the collection's **numeric wire ID**, not its correlation key,
 so this is a second batch as well — the number below is whatever the build
 reply gave for `kinds`:
