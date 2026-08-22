@@ -1,4 +1,4 @@
-**Wire name** `textinput` · **Renders on** terminal and graphical
+**Wire name** `textinput`
 
 A single-line editable text field. It owns a caret, a selection, an undo-free
 edit model, clipboard actions with a right-click menu, and input-method
