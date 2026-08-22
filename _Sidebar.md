@@ -35,18 +35,15 @@
 
 **Input Trinkets**
 
-[[Button]] \
-[[CheckBox]] · [[RadioButton]]  \
-[[ListView]] · [[ComboBox]] \
-[[TreeView]] \
-[[TextInput]] · [[Editor]]
+[[TextInput]] · [[Editor]] · [[Terminal]] \
+[[Button]] · [[CheckBox]] · [[RadioButton]]  \
+[[ListView]] · [[ComboBox]] · [[TreeView]]
 
 **Layout Trinkets**
 
-[[TabTrinket]] \
-[[Panel]] · [[Separator]] \
-[[Spacer]] · [[Splitter]] \
+[[TabTrinket]] · [[Panel]] \
 [[ScrollArea]] · [[MDIPane]] \
+[[Separator]] · [[Spacer]] · [[Splitter]]
 
 **Other Trinkets**
 
