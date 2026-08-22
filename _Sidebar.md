@@ -31,24 +31,16 @@
 
 [[ProgressBar]]
 
-[[TextInput]] · [[ComboBox]]
-
-[[Editor]]
-
-[[TabTrinket]]
-
-[[ListView]] · [[TreeView]]
-
-[[Spacer]] · [[Splitter]]
-
-[[ScrollArea]] · [[MDIPane]]
-
-[[MenuBar]] · [[StatusBar]]
-
+[[TextInput]] · [[ComboBox]] \
+[[Editor]] \
+[[TabTrinket]] \
+[[ListView]] · [[TreeView]] \
+[[Spacer]] · [[Splitter]] \
+[[ScrollArea]] · [[MDIPane]] \
+[[MenuBar]] · [[StatusBar]] \
 [[Desktop]] · [[Dock]]
 
 **Layout Helpers**
 
-[[VBoxLayout]] · [[HBoxLayout]]
-
+[[VBoxLayout]] · [[HBoxLayout]] \
 [[FlexLayout]] · [[GridLayout]]
