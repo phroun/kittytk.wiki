@@ -33,7 +33,7 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Application Objects
 
-[[Window]] | [[MenuBar]]
+[[Application]] | [[MenuBar]] | [[Window]]
 
 ## Output Trinkets
 
