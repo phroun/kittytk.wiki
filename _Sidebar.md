@@ -49,7 +49,7 @@
 
 **Other Trinkets**
 
-[[Desktop]] · [[Dock]]
+[[Dock]]
 
 **Layout Helpers**
 

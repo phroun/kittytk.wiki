@@ -55,7 +55,7 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Other Trinkets
 
-[[Desktop]] | [[Dock]]
+[[Dock]]
 
 ## Layout Helpers
 
