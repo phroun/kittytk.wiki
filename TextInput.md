@@ -1,5 +1,3 @@
-# TextInput
-
 **Wire name** `textinput` · **Renders on** terminal and graphical
 
 A single-line editable text field. It owns a caret, a selection, an undo-free
