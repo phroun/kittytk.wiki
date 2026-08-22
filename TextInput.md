@@ -1,6 +1,6 @@
 # TextInput
 
-**Wire name** `textinput` · **Go type** `trinkets.TextInput` · **Renders on** terminal and graphical
+**Wire name** `textinput` · **Renders on** terminal and graphical
 
 A single-line editable text field. It owns a caret, a selection, an undo-free
 edit model, clipboard actions with a right-click menu, and input-method
@@ -37,10 +37,12 @@ q.SetText("initial")
 
 Set at construction, or later with `set`.
 
+<!-- ktkdoc:props textinput -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `text` | string | `""` | The editable content. Server-authoritative — see [Who owns the text](#who-owns-the-text). |
-| `placeholder` | string | `""` | Shown, dimmed, only while `text` is empty. |
+| `placeholder` | string | — | Placeholder text shown when empty. |
+| `text` | string | — | Editable content (server-authoritative). |
+<!-- /ktkdoc -->
 
 Plus the [common properties](Common-Properties) every trinket carries:
 `enabled` `visible` `name` `min_width` `min_height` `max_width` `max_height`
@@ -52,9 +54,14 @@ Plus the [common properties](Common-Properties) every trinket carries:
 
 ## Events
 
-| Event | Fields | Fires |
+<!-- ktkdoc:events textinput -->
+**`change`** — The content changed through user editing — a typed character, a deletion, a paste, or a committed composition. A set from the client does not raise it.
+
+| Field | Type | Meaning |
 |---|---|---|
-| `change` | `trinket` (uint), `text` (string) | After every edit that alters the content — a typed character, a deletion, a paste, a committed composition. Not on caret movement or selection changes. |
+| `trinket` | uint | The field's object ID. |
+| `text` | string | The full new content. |
+<!-- /ktkdoc -->
 
 `change` does **not** fire for a `set text=…` from the client; only user edits
 are reported, so a write-through cannot echo back and loop.
@@ -104,7 +111,7 @@ them; these are the defaults. `^X` is Control-X, `M-` is Mega, `s-` is Super,
 | `S-Left` `S-Right` | Extend the selection by one character. |
 | `Home` `End` | Caret to start / end. |
 | `S-Home` `S-End` | Select to start / end. |
-| `^A` | The Emacs home cycle: at the start with nothing selected, select all and put the caret at the end; otherwise, go to the start. |
+| `^A` | Go to the start — or, when the caret is already there with nothing selected, select all and put the caret at the end. |
 | `^E` | Caret to end. |
 | `Backspace`, `Delete` | Erase behind the caret, or the selection. |
 | `FDel` | Erase ahead of the caret. |
@@ -112,6 +119,12 @@ them; these are the defaults. `^X` is Control-X, `M-` is Mega, `s-` is Super,
 | `M-a`, `s-a` (macOS) | Select all. |
 | `^X` `^C` `^V` | Cut, copy, paste. |
 | `Return` | Fires the field's activate handler — the "submit" gesture. Does not insert. |
+
+`^A`'s second meaning is free: it occupies only the case where the first would
+do nothing at all. It is there so both habits reach something — someone who
+types `^A` for the start of the line gets it, and someone who types it for
+select-all finds that too, without either having to know which convention this
+field follows.
 
 Anything that types a character inserts it, replacing the selection if there
 is one. Which chords type is the host's answer, not this trinket's: a chord
@@ -177,20 +190,22 @@ horizontal margins. Constrain it with `min_width` / `max_width` or let
 
 ## Not yet on the wire
 
-These exist on the Go type and have no protocol property yet. In-process
-applications can use them; protocol clients cannot.
+The field does more than the protocol currently exposes. These behaviors are
+implemented and working; there is no property or verb to reach them by yet, so
+an application cannot ask for them. They are listed so you know what is coming
+rather than what is missing.
 
-| Go | Does |
+| Behavior | Notes |
 |---|---|
-| `SetReadOnly(bool)` | Field displays and selects but does not edit. |
-| `SetMaxLength(int)` | Cap the content length; `-1` is unlimited. |
-| `SetEchoMode(EchoMode)` | `EchoNormal`, `EchoPassword`, `EchoPasswordOnEdit`, `EchoNoEcho`. |
-| `SetCursorPosition(int)` / `CursorPosition()` | Caret index. |
-| `SelectAll()`, `ClearSelection()`, `SelectedText()`, `HasSelection()` | Selection. |
-| `SetOnReturnPressed(func())` | The activate handler `Return` fires. |
-| `Copy()`, `Cut()`, `Paste()` | The clipboard actions the context menu calls. |
+| Read-only | Shows and selects its content, refuses edits and compositions. |
+| Maximum length | A cap on content length; unlimited by default. |
+| Echo mode | Normal, password, password-on-edit, or no echo. Password echo also changes the accessibility role. |
+| Caret position | Read and set the caret index. |
+| Selection | Select all, clear the selection, read the selected text. |
+| Submit handler | What `Return` fires, as something an application can name. |
+| Clipboard actions | Cut, copy and paste as commands, as the context menu invokes them. |
 
-They are interaction state rather than construction state, which is why they
+These are interaction state rather than construction state, which is why they
 are queued behind the `set` verb and event slices rather than being added as
 build-time properties.
 
