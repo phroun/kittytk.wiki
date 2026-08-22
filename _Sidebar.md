@@ -31,8 +31,7 @@
 
 **Output Trinkets**
 
-[[Label]] · [[ProgressBar]] \
-[[StatusBar]]
+[[Label]] · [[ProgressBar]] · [[StatusBar]]
 
 **Input Trinkets**
 
