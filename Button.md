@@ -1,4 +1,4 @@
-**Wire name** `button` · **Renders on** terminal and graphical
+**Wire name** `button`
 
 A push button. It takes focus, activates from pointer or keyboard, and either
 raises an event, dispatches a command, or both.
