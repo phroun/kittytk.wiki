@@ -35,6 +35,16 @@ parts goes in a [Panel](Panel) — asking for two is an error that says so.
 
 ## Properties
 
+### `menubar`
+
+<!-- ktkdoc:props menubar -->
+`menubar` takes no properties of its own.
+<!-- /ktkdoc -->
+
+It is a container and nothing else — no properties, no events, and none of
+the [common properties](Common-Properties) either, since it is never placed
+anywhere. Everything worth setting is on the `menu`s inside it.
+
 ### `menu`
 
 <!-- ktkdoc:props menu -->
@@ -62,11 +72,20 @@ parts goes in a [Panel](Panel) — asking for two is an error that says so.
 | `wellknown` | string | — | System item role: cut/copy/paste/selectall - this item BECOMES the standard one |
 <!-- /ktkdoc -->
 
-`menubar` itself takes no properties; it is a holder.
+None of the three take the [common properties](Common-Properties) — there is
+no `fg`, `bg`, `stretch` or `align` on a menu. That is why `menuitem` carries
+an `enabled` of its own rather than borrowing the common one.
 
-`menu` and `menuitem` are the exception to the usual rule about
-[common properties](Common-Properties): `menubar` and `menuitem` are virtual
-types and do not take them. That is why `menuitem` carries its own `enabled`.
+`menubar` and `menuitem` say so plainly:
+
+```
+new menubar bg=blue
+  ->  property "bg" is not supported by this type
+```
+
+`menu` refuses too, but reports it as an internal type mismatch
+(`bg: wrong target type *trinkets.Menu`) rather than as the plain message.
+Treat it as the same refusal.
 
 ## Events
 
