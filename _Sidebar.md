@@ -25,6 +25,8 @@
 [[Python Client]]
 [[C Client]]
 
+## Trinkets
+
 **Application Objects**
 
 [[Application]] · [[MenuBar]] · [[Window]]
