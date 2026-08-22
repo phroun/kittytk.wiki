@@ -63,7 +63,7 @@ new tab caption="A" children={ new label caption="a"; new label caption="b" }
   ->  tab: only one content trinket (wrap several in a panel)
 ```
 
-So in practice almost every tab's child is a [Panel](Panel):
+A tab holding several controls therefore wraps them in a [Panel](Panel):
 
 ```
 new tab caption="General" children={
@@ -76,7 +76,7 @@ new tab caption="General" children={
 
 ## Put `selected` after `children`
 
-The same ordering trap as [ListView](ListView), and just as silent:
+The same ordering rule as [ListView](ListView), and just as silent:
 
 ```
 new tabs selected=2 children={new tab caption="A" children={new label caption="a"}; new tab caption="B" children={new label caption="b"}; new tab caption="C" children={new label caption="c"}}

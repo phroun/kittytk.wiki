@@ -45,7 +45,7 @@ trinket's own affair, and only the resulting selection crosses the wire.
 
 ## Getting `selected` right
 
-The same trap as [ListView](ListView), failing the same silent way:
+The same ordering rule as [ListView](ListView), failing the same silent way:
 
 ```
 new combobox selected=1 children={new item caption="A"; new item caption="B"}

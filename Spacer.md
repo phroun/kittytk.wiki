@@ -30,8 +30,7 @@ Plus the [common properties](Common-Properties).
 `width` and `height` give a spacer a **fixed** size in
 [units](Common-Properties). `stretch` makes it **elastic** instead, taking
 whatever the row or column has left over. A spacer with neither takes its
-minimum and pushes nothing, which is the usual reason one appears to do
-nothing at all.
+minimum and pushes nothing.
 
 ## Events
 

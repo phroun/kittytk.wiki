@@ -19,8 +19,7 @@ mb=new menubar children={
 
 ## A menu bar is top-level, not a window child
 
-This is the part that catches people. A `menubar` is **not** placed inside a
-window's `children`. It is built as its own top-level object in the same
+A `menubar` is **not** placed inside a window's `children`. It is built as its own top-level object in the same
 request, and the display adopts it as the connection's application chrome —
 the same way it adopts a `window` and a `statusbar`:
 
@@ -80,9 +79,9 @@ types and do not take them. That is why `menuitem` carries its own `enabled`.
 <!-- /ktkdoc -->
 
 Choosing an item raises `command` carrying the item's `action`, exactly as a
-[Button](Button) with `action=` does. That is the point: a client binds
-handlers to command IDs and does not care whether a button, a menu item or a
-keyboard shortcut reached it.
+[Button](Button) with `action=` does, so a client binds handlers to command
+IDs without regard to whether a button, a menu item or a keyboard shortcut
+reached it.
 
 ```go
 conn.OnCommand("app.file.new", func() { … })
@@ -114,8 +113,8 @@ drawn:
 
 `&&` is the escape for a literal ampersand. Assignment is greedy across
 siblings, so an item whose marked letter is already taken falls back to
-another letter from its label — which is why you can mark the obvious letter
-everywhere and let the bar sort itself out.
+another letter from its label, so marking the obvious letter on every item
+still resolves to a distinct set.
 
 This markup is **menu-only**. A [Button](Button) captioned `"&Save"` paints
 the ampersand.

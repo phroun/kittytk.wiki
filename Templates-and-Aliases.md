@@ -92,12 +92,12 @@ the label. Keys you do not surface stay internal to the instance and are not
 returned, so a template can have as much private structure as it likes
 without every instance handing back a pile of ids.
 
-### Templates fix the property-ordering traps
+### Templates settle the property ordering
 
 A property that indexes children has to come after them
-(see [ListView](ListView)). Inside one statement that is on you. With a
-template it stops being a rule you have to remember, because the template's
-children are applied before the instance's properties:
+(see [ListView](ListView)). Within one statement that ordering is the
+author's to get right. A template applies its children before any instance's
+properties, so the ordering holds at every use:
 
 ```
 template Sizes=listview children={
@@ -108,8 +108,7 @@ template Sizes=listview children={
 lv=new Sizes selected=2
 ```
 
-selects the third row. The trap is still reachable **inside** the template if
-you write it out of order there —
+selects the third row. The same ordering applies **inside** the template —
 
 ```
 template Bad=listview selected=2 children={new item caption="A"; new item caption="B"}

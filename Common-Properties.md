@@ -49,9 +49,8 @@ Ask a type with no text for a `font` and the property is rejected —
 font: not supported by this type
 ```
 
-— rather than being silently dropped. Which is worth knowing when a property
-appears to have no effect: it did not fail quietly, so if you saw no error,
-it was applied.
+— rather than being silently dropped. A property that appears to have had no
+effect therefore did not fail: if no error was reported, it was applied.
 
 ## Writing values
 

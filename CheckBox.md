@@ -65,8 +65,7 @@ by clicking, and it changes the cycle:
 
 So a two-state box can still be *put* into the mixed state by the
 application — showing "some of the selection is bold" — and the user's next
-click takes it out and never back. That is usually what you want: mixed is a
-report, not a choice.
+click takes it out and never back — mixed as a report rather than a choice.
 
 ## Reading the event
 

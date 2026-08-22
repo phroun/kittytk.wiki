@@ -49,10 +49,9 @@ new panel spacing=1 layout=vbox
   -> spacing: set layout before spacing
 ```
 
-**`children` before anything that indexes them.** That rule is not a panel's
-own, but it bites here because `children={…}` is a panel property like any
-other — see [ListView](ListView) for what it costs on a trinket that has a
-`selected`.
+**`children` before anything that indexes them.** `children={…}` is a panel
+property like any other and applies in written order — see
+[ListView](ListView) for the effect on a trinket that has a `selected`.
 
 ## Without `layout`, nothing is laid out
 
@@ -63,10 +62,9 @@ panel with no `layout=` keeps the bounds it had, which is nothing:
 new panel children={ new label caption="x" }   # child ends up 0×0 at 0,0
 ```
 
-That is by design — `layout=none` is a supported choice for a panel whose
-children are positioned some other way — but it is also the most common
-reason a panel comes out empty. **If children do not appear, check for a
-missing `layout=`.**
+`layout=none` is a supported choice, for a panel whose children are
+positioned some other way. It is also what an omitted `layout=` produces, so
+a panel whose children do not appear is usually missing one.
 
 | `layout` | Children are |
 |---|---|
@@ -120,9 +118,9 @@ are reachable by surfacing them.
 so a bordered panel needs a cell more room in each direction than its contents
 require.
 
-`border_style=ascii` is the one to reach for when the output may be read by
-something that cannot be trusted with box-drawing characters; the rest —
-`single` `double` `rounded` `heavy` — need a terminal font with them.
+`border_style=ascii` draws the frame from plain ASCII, for output that may
+reach something without box-drawing characters. The rest — `single` `double`
+`rounded` `heavy` — need a font that carries them.
 
 ## See also
 

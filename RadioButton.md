@@ -55,17 +55,16 @@ new panel children={
 }
 ```
 
-The groups live in the connection, which has two consequences worth knowing:
+The groups live in the connection, which has two consequences:
 
 - **Scope is the connection.** Two applications, or two connections from one
   application, cannot collide on a group name.
 - **Position does not matter.** Grouping is not inferred from layout, so
   moving a button between panels does not silently change what it excludes.
 
-A button with no `group=` belongs to no group and excludes nothing — it
-behaves like a checkbox that cannot be unchecked by clicking. That is almost
-never what is wanted; if a radio button appears not to exclude its neighbours,
-a missing or misspelled `group=` is the first thing to check.
+A button with no `group=` belongs to no group and excludes nothing, behaving
+like a checkbox that cannot be unchecked by clicking. A radio button that
+does not exclude its neighbours has a missing or misspelled `group=`.
 
 ## Keys and mouse
 

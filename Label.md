@@ -1,7 +1,6 @@
 **Wire name** `label`
 
-Static text. It takes no focus, no input, and raises no events — the simplest
-trinket there is, and the one you reach for to caption everything else.
+Static text. It takes no focus, no input, and raises no events.
 
 ```
 new label caption="Find what:"
@@ -44,8 +43,9 @@ Two different questions, which is why they are two names.
 
 A label narrower than its slot with `text_align=center` centers its text
 within the label's own box, which may itself be sitting at the left of the
-row. If you want the text centered in the row, the label has to fill the row
-— `align=fill` (the default) — or be centered as an item with `align=center`.
+row. Centering the text in the row requires the label to fill the row —
+`align=fill`, the default — or the label itself to be centered with
+`align=center`.
 
 ## Wrapping
 
