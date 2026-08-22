@@ -5,5 +5,5 @@
 [Support on ko-fi](https://ko-fi.com/F2F61JR2B4)
 
 Sibling projects: [PurfecTerm](https://github.com/phroun/purfecterm) (terminal emulator) ·
-[Mew](https://github.com/phroun/mew) (text editor) ·
+[mew](https://github.com/phroun/mew) (text editor) ·
 [PawScript](https://github.com/phroun/pawscript) (language)
