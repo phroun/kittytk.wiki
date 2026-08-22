@@ -1,5 +1,3 @@
-# Common Properties
-
 Every non-virtual type accepts these, on top of whatever it defines itself.
 A trinket page lists only what is particular to that trinket; this is the rest.
 
