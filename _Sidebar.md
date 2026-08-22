@@ -28,15 +28,13 @@
 **Trinkets**
 
 [[Button]] · [[Label]] \
-[[CheckBox]] · [[RadioButton]]
-
-[[ProgressBar]]
-
+[[CheckBox]] · [[RadioButton]]  \
+[[ProgressBar]] \
 [[TextInput]] · [[ComboBox]] \
 [[Editor]] \
 [[TabTrinket]] \
 [[ListView]] · [[TreeView]] \
-[[Panel]] · [[Separator]]
+[[Panel]] · [[Separator]] \
 [[Spacer]] · [[Splitter]] \
 [[ScrollArea]] · [[MDIPane]] \
 [[MenuBar]] · [[StatusBar]] \
