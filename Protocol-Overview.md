@@ -53,12 +53,17 @@ statements are separated by newlines or `;` — **not by spaces**:
 new listview children={new item caption="A"; new item caption="B"}
 ```
 
-Two statements separated only by spaces parse as one, and fail oddly:
+Two statements separated only by spaces are read as one. The second `new`
+lands where a property name belongs, so the error names it as one:
 
 ```
 new listview children={new item caption="A"  new item caption="B"}
   ->  property "new" is not supported by this type
 ```
+
+The message is exact — `new` really was parsed as a property of the first
+`item`. Read it as a missing separator rather than as anything to do with
+the `new` verb.
 
 ## Correlation keys
 
