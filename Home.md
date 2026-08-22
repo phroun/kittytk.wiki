@@ -41,20 +41,14 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Input Trinkets
 
-[[TextInput]] | [[Editor]]
-
-[[Button]] | [[CheckBox]] | [[RadioButton]]
-
-[[ListView]] | [[ComboBox]]
-
-[[TreeView]]
+[[TextInput]] | [[Editor]] | [[Terminal]] \
+[[Button]] | [[CheckBox]] | [[RadioButton]] \
+[[ListView]] | [[ComboBox]] | [[TreeView]]
 
 ## Layout Trinkets
 
-[[TabTrinket]] | [[Panel]]
-
-[[ScrollArea]] | [[MDIPane]]
-
+[[TabTrinket]] | [[Panel]] \
+[[ScrollArea]] | [[MDIPane]] \
 [[Separator]] | [[Spacer]] | [[Splitter]]
 
 ## Other Trinkets
