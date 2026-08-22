@@ -31,6 +31,8 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[Go Client]] | [[Python Client]] | [[C Client]]
 
+# Trinkets
+
 ## Application Objects
 
 [[Application]] | [[MenuBar]] | [[Window]]
