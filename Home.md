@@ -53,9 +53,11 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[TabTrinket]] | [[Panel]]
 
+[[ScrollArea]] | [[MDIPane]]
+
 [[Separator]] | [[Spacer]] | [[Splitter]]
 
-[[ScrollArea]] | [[MDIPane]]
+## Other Trinkets
 
 [[Desktop]] | [[Dock]]
 
