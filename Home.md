@@ -31,25 +31,33 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[Go Client]] | [[Python Client]] | [[C Client]]
 
-## Trinkets
+## Application Objects
 
-[[Button]] | [[Label]] | [[CheckBox]] | [[RadioButton]] | [[ProgressBar]]
+[[Window]] | [[MenuBar]]
 
-[[TextInput]] | [[ComboBox]] | [[Editor]]
+## Output Trinkets
 
-[[TabTrinket]]
+[[Label]] | [[ProgressBar]] | [[StatusBar]]
 
-[[Panel]] | [[Separator]] | [[Spacer]]
+## Input Trinkets
 
-[[Window]]
+[[TextInput]] | [[Editor]]
 
-[[ListView]] | [[TreeView]]
+[[Button]] | [[CheckBox]] | [[RadioButton]]
 
-[[Splitter]]
+[[ListView]] | [[ComboBox]]
 
-[[MenuBar]] | [[Desktop]] | [[Dock]] | [[StatusBar]]
+[[TreeView]]
+
+## Layout Trinkets
+
+[[TabTrinket]] | [[Panel]]
+
+[[Separator]] | [[Spacer]] | [[Splitter]]
 
 [[ScrollArea]] | [[MDIPane]]
+
+[[Desktop]] | [[Dock]]
 
 ## Layout Helpers
 
