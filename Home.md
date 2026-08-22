@@ -1,6 +1,6 @@
 # KittyTK Wiki
 
-<img src="https://github.com/phroun/kittytk/wiki/images/KittyTK-Dark.jpg" align="left" width="200" alt="KittyTK Logo" />
+<img src="https://github.com/phroun/kittytk/wiki/images/KittyTK-Dark.png" align="left" width="200" alt="KittyTK Logo" />
 
 A cross-platform, language neutral trinket kit for User Interfaces with equal support at the TUI (console) and GUI level.
 
