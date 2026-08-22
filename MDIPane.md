@@ -25,7 +25,7 @@ sub p active
 | `minimize` | int | — | Minimize a hosted window by id |
 | `next` | flag | — | Activate the next window |
 | `pattern` | flag | `false` | Draw a pattern background |
-| `prev` | flag | — | Activate the previous window |
+| `prior` | flag | — | Activate the prior window |
 | `remove` | int | — | Close a hosted window by id |
 | `restore` | int | — | Restore a hosted window by id |
 | `tile` | flag | — | Tile the hosted windows |
@@ -71,13 +71,13 @@ Plus the [common properties](Common-Properties).
 
 ## Some of those properties are verbs
 
-Most of this table is not state. `tile`, `cascade`, `next`, `prev`,
+Most of this table is not state. `tile`, `cascade`, `next`, `prior`,
 `restore`, `minimize` and `remove` are **actions**: writing one makes
 something happen, and there is nothing to read back afterwards.
 
 They come in two shapes.
 
-**Flag actions** — `tile` `cascade` `next` `prev` — act on the pane as a
+**Flag actions** — `tile` `cascade` `next` `prior` — act on the pane as a
 whole and are written bare:
 
 ```
