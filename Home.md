@@ -1,4 +1,4 @@
-# KittyTK
+# KittyTK — image/tty Trinket Kit
 
 <img src="https://github.com/phroun/kittytk/wiki/images/KittyTK-Dark.png" align="left" width="200" alt="KittyTK Logo" />
 
