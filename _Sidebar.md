@@ -27,18 +27,29 @@
 **Trinkets**
 
 [[Button]] · [[Label]]
+
 [[CheckBox]] · [[RadioButton]]
+
 [[ProgressBar]]
+
 [[TextInput]] · [[ComboBox]]
+
 [[Editor]]
+
 [[TabTrinket]]
+
 [[ListView]] · [[TreeView]]
+
 [[Spacer]] · [[Splitter]]
+
 [[ScrollArea]] · [[MDIPane]]
+
 [[MenuBar]] · [[StatusBar]]
+
 [[Desktop]] · [[Dock]]
 
 **Layout Helpers**
 
 [[VBoxLayout]] · [[HBoxLayout]]
+
 [[FlexLayout]] · [[GridLayout]]
