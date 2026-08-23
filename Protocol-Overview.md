@@ -8,7 +8,7 @@ w=new window title="Search" width=320 height=120 main children={
 		new button caption="Go" action=app.search
 	}
 }
-sub w.pn.q submit
+sub w.pn.q change
 ```
 
 ---
@@ -115,13 +115,13 @@ w=new window title="S" main children={
 ```
 
 ```
-sub w.pn.q submit     # works
+sub w.pn.q change     # works
 ```
 
 Skipping the middle does not:
 
 ```
-sub w.q submit
+sub w.q change
   ->  sub: unknown key path "w.q"
 ```
 
@@ -202,7 +202,7 @@ fields — ahead of the reply. It takes no arguments:
 
 ```
 describe
-  ->  305 lines, beginning
+  ->  one statement per line, beginning
       propcommon name="acc_name" kind="string" default="" doc="…" enum=""
 
 describe button

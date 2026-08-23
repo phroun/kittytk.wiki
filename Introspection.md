@@ -39,9 +39,6 @@ One statement per line, ahead of the reply. Five kinds:
 | `event` | event a type emits |
 | `eventfield` | field of an event |
 
-A current build answers with 305 lines: 15 `propcommon`, 34 `proptype`, 166
-`prop`, 28 `event`, 62 `eventfield`.
-
 They look like this:
 
 ```
