@@ -16,6 +16,7 @@
 [[Events]]
 [[Templates and Aliases]]
 [[Common Properties]]
+[[Direction and Alignment]]
 [[Introspection]]
 [[Transports and Security]]
 
