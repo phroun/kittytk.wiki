@@ -129,27 +129,38 @@ does not describe the same thing inside it.
 
 ## Layout hints
 
-`stretch` and `align` are read by the **parent's** layout manager, but they
-live on the child. In a build script that means they must appear on the
-child's own statement — which they naturally do, since properties apply in
+`stretch`, `halign`, `valign` and `fill` are read by the **parent's** layout
+manager, but they live on the child. In a build script that means they appear on
+the child's own statement — which they naturally do, since properties apply in
 the order written:
 
 ```
 p=new panel layout=vbox children={
 	new label caption="Fixed height"
-	new listview stretch=1              # takes the leftover room
-	new button caption="OK" align=right
+	new listview stretch=1                          # takes the leftover room
+	new button caption="OK" halign=textend fill=none
 }
 ```
 
 **`stretch`** is a weight relative to siblings, not a size. `0` (the default)
 means the trinket takes its preferred size and no more. Two children at
-`stretch=1` split the leftover space evenly; `1` beside `2` splits it one
-third to two thirds.
+`stretch=1` split the leftover space evenly; `1` beside `2` splits it one third
+to two thirds.
 
-**`align`** places the trinket within the space it was given, on the axis
-across the layout: `fill` (the default) takes the whole cross-axis, and
-`left` `center` `right` `top` `middle` `bottom` place it and leave the rest.
+**`fill`** says which axes the trinket grows to the space it is given —
+`none`, `h`, `v` or `both` (the default). **`halign`** and **`valign`** say where
+it sits on an axis it is not filling. They are separate questions because a
+trinket that fills still needs somewhere to sit when there is nothing to fill.
+
+`halign`'s seven values are stated against a direction unless spelled optically:
+`textbegin` `textend` follow the trinket's own text, `layoutbegin` `layoutend`
+follow the container, `center` sits in the middle, and `opticalleft`
+`opticalright` name a physical side that nothing moves.
+
+**`direction`** — `ltr`, `rtl` or `inherit` — sets which side text begins on for
+a trinket and everything below it, and is what those words are resolved against.
+
+[Direction and Alignment](Direction-and-Alignment) has the full account.
 
 ## Colors
 
