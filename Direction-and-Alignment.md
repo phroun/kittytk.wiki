@@ -125,12 +125,12 @@ form=new panel layout=vbox direction=rtl children={
 
 ## Which layouts read them
 
-| Layout | Wire spelling | Divides its run by | `halign` / `valign` / `fill` |
-|---|---|---|---|
-| [VBoxLayout](VBoxLayout) | `layout=vbox` | `stretch` | cross axis only — `halign` and `fill=h` |
-| [HBoxLayout](HBoxLayout) | `layout=hbox` | `stretch` | cross axis only — `valign` and `fill=v` |
-| [GridLayout](GridLayout) | `layout=grid` | a band's `stretch` | both axes |
-| [FlexLayout](FlexLayout) | `layout=flex` | `grow` and `shrink` | cross axis only, over `align_items` |
+| Layout | Wire spelling | Divides its run by | `halign` / `valign` / `fill` | Turns over |
+|---|---|---|---|---|
+| [VBoxLayout](VBoxLayout) | `layout=vbox` | `stretch` | cross axis only — `halign` and `fill=h` | no — rows run top to bottom in every direction |
+| [HBoxLayout](HBoxLayout) | `layout=hbox` | `stretch` | cross axis only — `valign` and `fill=v` | yes — the run begins at the trailing side |
+| [GridLayout](GridLayout) | `layout=grid` | a band's `stretch` | both axes | yes — column 0 is the rightmost |
+| [FlexLayout](FlexLayout) | `layout=flex` | `grow` and `shrink` | cross axis only, over `align_items` | yes — a row's run, and a wrapping column's lines |
 
 A box divides its **main** axis by size hints and `stretch`; alignment speaks
 only for the **cross** axis. A grid places both axes, so a grid item can fill its
@@ -138,6 +138,34 @@ column and still sit at the top of its row. A flex divides its run by what each
 child says it will grow and shrink by, and reads the child's own alignment
 across the line — falling back to the container's `align_items` for the children
 that say nothing.
+
+## Which way a run reads
+
+`direction` settles two things at once: which side a trinket's text begins on,
+and which end a **run** starts from.
+
+```
+new panel layout=hbox direction=rtl children={
+	new button caption="Help"       # rightmost
+	new spacer stretch=1
+	new button caption="OK"
+	new button caption="Cancel"     # leftmost
+}
+```
+
+The children keep the order they were written in and the sizes they were given.
+`spacing`, a spacer's `stretch` and the column of air an inline trinket brings
+all sit where they always did — the run is read from the other end, and nothing
+about it has to be written twice.
+
+Because it is inherited, a form declaring `direction=rtl` once turns over every
+row, grid and flex beneath it. Where one of them must not turn over — a media
+transport, a numeric scale, a diagram's key — pin that panel with
+`direction=ltr` and it and everything under it stay as written.
+
+**A grid reflects the cell, not the child in it.** Where a child sits inside its
+cell is its own `halign`, resolved separately, so an `opticalleft` child sits
+against the left edge of whichever cell it landed in.
 
 ## Text inside a label
 
@@ -151,14 +179,14 @@ parent's layout. Distinct concepts, distinct names.
 
 ## What this does and does not do
 
-It settles **placement**: where a trinket sits, and where a caption sits inside
-it. Shaping and painting of right-to-left text are the text engine's own, and
-were already handled — a Hebrew caption has always been shaped and ordered
-correctly.
+It settles **placement**: where a trinket sits within what its layout gave it,
+where a caption sits inside it, and which end a layout's run starts from.
+Shaping and painting of right-to-left text are the text engine's own, and were
+already handled — a Hebrew caption has always been shaped and ordered correctly.
 
 Not yet reversed by `direction`: tab order, scroll bar sides, tab-strip
-direction, the side a tree's indent grows from, and the rest of the chrome. Those
-follow the physical layout for now.
+direction, splitter and dock child order, the side a tree's indent grows from,
+and the rest of the chrome. Those follow the physical layout for now.
 
 ## See also
 

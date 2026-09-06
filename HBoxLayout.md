@@ -45,11 +45,37 @@ after that is divided by `stretch`:
 A child whose horizontal size policy is `expanding` takes the leftover whether or
 not a stretch was written on it.
 
-On a character grid every child is a whole number of columns wide, and starts on
+On a cell surface every child is a whole number of columns wide, and starts on
 one. What a child is measured at is rounded **up** to the column it needs, and
 what a room too small for its children can pay for is rounded down — a room that
 is short is short, and quantizing settles where the boundaries fall rather than
 who gets clipped.
+
+## Which end the row starts from
+
+**A row runs the way its direction reads.** In a panel that is `direction=rtl`,
+or that inherits one, the first child written is the one at the **right** and the
+run grows leftwards.
+
+```
+new panel layout=hbox direction=rtl children={
+	new button caption="Help"       # rightmost
+	new spacer stretch=1
+	new button caption="OK"
+	new button caption="Cancel"     # leftmost
+}
+```
+
+Nothing else changes with it. The children keep the order they were written in,
+each keeps the width it was given, and `spacing` and the air an inline trinket
+brings sit where they always did — the whole run is simply read from the other
+end. That is why `stretch`, a spacer and every size in the row mean one thing in
+both directions.
+
+`direction` is inherited, so a row inside a right-to-left form is right-to-left
+without saying so. Where a row must not turn over — a media transport, a numeric
+scale, a diagram's key — pin the panel with `direction=ltr` and the row and
+everything under it stays as written.
 
 ## Packing a row to one end
 
@@ -71,7 +97,7 @@ A spacer with `width` instead of `stretch` is a fixed gap.
 ## Spacing, and the gap around inline trinkets
 
 `spacing` is in units and is **rounded down to a whole column** — a box on a
-character grid cannot open half a column.
+cell surface cannot open half a column.
 
 It does not apply everywhere, though. A horizontal box distinguishes *inline*
 trinkets — the small controls that read as part of a sentence rather than as

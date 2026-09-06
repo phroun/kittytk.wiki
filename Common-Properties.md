@@ -14,7 +14,7 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | `bg` | color | `inherited` | Background color (named or "#rrggbb"). |
 | `column` | int | `0` | Grid column this child occupies: an index, or the id of a band. |
 | `column_span` | int | `1` | How many grid columns this child covers. |
-| `column_units` | units | `inherited` | Units one grid column spans (denomination override). |
+| `column_units` | units | `inherited` | Horizontal unit divisions within one character cell. |
 | `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Side text begins on, here and below; inherit takes it from the container. |
 | `enabled` | flag | `true` | Whether the trinket accepts input. |
 | `fg` | color | `inherited` | Text/foreground color (named or "#rrggbb"). |
@@ -29,7 +29,7 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | `name` | string | — | Debug/tooling label; not identity. |
 | `row` | int | `0` | Grid row this child occupies: an index, or the id of a band. |
 | `row_span` | int | `1` | How many grid rows this child covers. |
-| `row_units` | units | `inherited` | Units one grid row spans (denomination override). |
+| `row_units` | units | `inherited` | Vertical unit divisions within one character cell. |
 | `shrink` | float | `1` | Share of a flex line's shortfall this child gives up; never below its minimum. |
 | `stretch` | int | `0` | Layout stretch factor relative to siblings. |
 | `valign` | `top` \| `middle` \| `bottom` | `middle` | Where this item sits vertically when it does not fill. |

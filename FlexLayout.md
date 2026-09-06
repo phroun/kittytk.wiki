@@ -31,9 +31,26 @@ layout manager, so there has to be one before they are written.
 | `spacing` | units | `0` | The gap between one child and the next, and between lines. |
 
 **The main axis is the run**; the cross axis is across it. `flex_direction=row`
-runs left to right and stacks lines downwards; `column` runs down the page and
+runs along the page and stacks lines downwards; `column` runs down the page and
 stacks lines across. The `_reverse` pair walks the line backwards — the last
 child takes the first slot — without moving where the slots are.
+
+### Which end a line starts from
+
+A flex reads the way its `direction` does, on whichever axis runs along the page:
+
+- `flex_direction=row` in a `direction=rtl` panel begins at the **right** and
+  grows leftwards;
+- a wrapping `column` there stacks its lines from the **right**, because the axis
+  its lines stack across is the one text runs along.
+
+`direction` and `flex_direction` are separate statements and both hold.
+`direction` says where a line begins; `_reverse` says which end of the children
+is walked into it first, and moves no slot. So a `row_reverse` line in a
+right-to-left panel still begins at the right, and the children within it read
+left to right.
+
+Pin a panel with `direction=ltr` where a run must not turn over.
 
 ## The child's properties
 
@@ -92,7 +109,7 @@ Each child starts at its `basis`, or at its own size hint where the basis is
   spread it — between the children, around each of them, or evenly including
   the ends.
 
-On a character grid every child along the run is a whole number of cells, and
+On a cell surface every child along the run is a whole number of cells, and
 starts on one.
 
 ## Across the line
@@ -138,7 +155,7 @@ filling as well:
 one line and the next across it.
 
 **The two axes are asked separately**, because a cell is taller than it is
-wide: on a character grid each gap rounds **down** to whole cells of its own
+wide: on a cell surface each gap rounds **down** to whole cells of its own
 axis, so the same `spacing` can be a whole number of columns along a row and
 round to a different number of rows between its lines.
 

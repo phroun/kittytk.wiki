@@ -71,6 +71,33 @@ Two children given the same cell both go there and overlap; a grid does not
 flow. There is no way to declare an empty trailing row other than putting
 something in it — a [Spacer](Spacer) does the job.
 
+## Which side column 0 is on
+
+**Columns run the way the direction reads.** In a panel that is `direction=rtl`,
+or that inherits one, column 0 is the **rightmost** and the columns count
+leftwards; rows count downwards in every direction.
+
+```
+new panel layout=grid direction=rtl columns={
+	new band id=labels
+	new band id=fields stretch=1
+} children={
+	new label caption="שם:" row=0 column=labels halign=textend fill=none
+	new textinput row=0 column=fields
+}
+```
+
+The band that was written first is still the label column, and the field is still
+beside it — the pair is simply read from the other end. Bands keep the widths and
+the `stretch` they were given, and a spanning child still covers the tracks it
+named.
+
+What moves is the **cell**. Where a child sits inside its cell is its own
+`halign`, resolved separately, so `halign=opticalleft` in a right-to-left grid
+still puts the child against the left edge of whichever cell it landed in.
+
+Pin a grid with `direction=ltr` where its columns must not turn over.
+
 ## Sizing
 
 A track is as wide as the widest child that occupies exactly **one** of it, or
@@ -101,8 +128,8 @@ stay, which is how a track is hidden without restating the grid.
 
 ## Boundaries
 
-`spacing` is the gap between one track and the next, in units. On a character
-grid it rounds **down** to whole cells — a boundary of half a column cannot be
+`spacing` is the gap between one track and the next, in units. On a cell surface
+it rounds **down** to whole cells — a boundary of half a column cannot be
 drawn, and it would put every track after it between cells.
 
 Column boundaries follow the same rule a row of a box does, so a form's columns

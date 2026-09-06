@@ -29,6 +29,12 @@ new panel layout=vbox children={
 See [Direction and Alignment](Direction-and-Alignment) for the seven `halign`
 words and which direction each is stated against.
 
+**A column does not turn over.** Rows run top to bottom in every direction, so
+`direction=rtl` has nothing to say about the order of a column's children. It
+speaks across the column instead, through each child's `halign`: a
+`halign=layoutbegin` child sits on the right in a right-to-left form and the left
+in a left-to-right one.
+
 ## Heights
 
 Each child starts at its size hint, floored by its own `min_height`. What is left
@@ -46,7 +52,7 @@ reports a height-for-width — a wrapping [Label](Label), a nested box containin
 one — is asked for its height at its allocated width rather than at its
 unwrapped hint, so a paragraph that wraps to four lines is given four lines.
 
-On a character grid every child is a whole number of rows tall, and starts on
+On a cell surface every child is a whole number of rows tall, and starts on
 one. What a child is measured at is rounded **up** to the row it needs, and what
 a room too small for its children can pay for is rounded down — a room that is
 short is short, and quantizing settles where the boundaries fall rather than who
@@ -71,7 +77,7 @@ run. A spacer with `height` instead of `stretch` is a fixed gap.
 ## Spacing and margins
 
 `spacing` is the gap between children, in units, and is **rounded down to a whole
-row** — a box on a character grid cannot open half a row between two children.
+row** — a box on a cell surface cannot open half a row between two children.
 
 ```
 new panel layout=vbox spacing=16 children={ … }
