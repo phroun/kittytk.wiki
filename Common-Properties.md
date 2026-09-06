@@ -2,7 +2,7 @@ Every non-virtual type accepts these, on top of whatever it defines itself.
 A trinket page lists only what is particular to that trinket; this is the rest.
 
 ```
-new label caption="Ready" fg=green stretch=1 align=left
+new label caption="Ready" fg=green stretch=1 halign=textbegin
 new button caption="Cancel" !enabled acc_name="Cancel and close"
 ```
 
@@ -129,8 +129,22 @@ does not describe the same thing inside it.
 
 ## Layout hints
 
-`stretch`, `halign`, `valign` and `fill` are read by the **parent's** layout
-manager, but they live on the child. In a build script that means they appear on
+A handful of the common properties are read by the **parent's** layout manager,
+but they live on the child, and which of them mean anything depends on which
+layout the parent has:
+
+| Property | Read by |
+|---|---|
+| `stretch` | [vbox](VBoxLayout) and [hbox](HBoxLayout), along the run |
+| `halign` `valign` `fill` | every layout, across the axis it is not dividing |
+| `row` `column` `row_span` `column_span` | [grid](GridLayout) |
+| `grow` `shrink` `basis` | [flex](FlexLayout) |
+
+A hint a layout does not read is not an error — it is simply not consulted, so
+a `stretch` on a child of a grid does nothing and a `grow` on a child of a box
+does nothing.
+
+They live on the child. In a build script that means they appear on
 the child's own statement — which they naturally do, since properties apply in
 the order written:
 
