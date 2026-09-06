@@ -4,7 +4,7 @@ A collapsed list: one visible value, a drop-down of choices, optionally
 typeable.
 
 ```
-c=new combobox children={
+c=new combobox items={
 	new item caption="Small"
 	new item caption="Medium"
 	new item caption="Large"
@@ -18,8 +18,8 @@ c=new combobox children={
 <!-- ktkdoc:props combobox -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `children` | collection | — | The choices in the dropdown. |
 | `editable` | flag | `false` | Allow typing a custom value. |
+| `items` | collection | — | The choices in the dropdown. |
 | `max_visible` | int | — | Max dropdown rows shown. |
 | `placeholder` | string | — | Empty-field hint text. |
 | `selected` | int | `-1` | Selected index (-1 = none). |
@@ -27,8 +27,8 @@ c=new combobox children={
 
 Plus the [common properties](Common-Properties).
 
-Choices are children of the shared virtual `item` type, the same one
-[ListView](ListView) and [TreeView](TreeView) use. Items cannot nest here.
+Choices go in `items=`, each one the shared virtual `item` type, the same
+one [ListView](ListView) and [TreeView](TreeView) use. Items cannot nest here.
 
 ## Events
 
@@ -49,10 +49,10 @@ trinket's own affair, and only the resulting selection crosses the wire.
 The same ordering rule as [ListView](ListView), failing the same silent way:
 
 ```
-new combobox selected=1 children={new item caption="A"; new item caption="B"}
+new combobox selected=1 items={new item caption="A"; new item caption="B"}
   ->  selected = 0
 
-new combobox children={new item caption="A"; new item caption="B"} selected=1
+new combobox items={new item caption="A"; new item caption="B"} selected=1
   ->  selected = 1
 ```
 

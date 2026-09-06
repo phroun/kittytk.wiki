@@ -5,10 +5,11 @@ editing. A [ListView](ListView) is the flat single-column case; where you
 need indentation, a header, or a second column, this is the trinket.
 
 ```
-t=new treeview caption="Name" showheader treelines children={
+t=new treeview caption="Name" showheader treelines columns={
 	new column id=size caption="Size" width=10 align=right sortable numeric
+} items={
 	new item caption="Report.txt"
-	new item caption="Folder" expanded children={
+	new item caption="Folder" expanded items={
 		new item caption="inner.txt"
 	}
 }
@@ -22,13 +23,14 @@ t=new treeview caption="Name" showheader treelines children={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Header caption over the key (tree) column. |
-| `children` | collection | — | The rows and the columns they are read across. |
+| `columns` | collection | — | The columns the rows are read across, left to right. |
 | `descending` | flag | `false` | Sort direction indicator points down. |
 | `editable` | flag | `false` | The key (tree) column joins the row editor (edits the item caption). |
 | `fit_width` | flag | `true` | Squeeze columns to the width (no horizontal scrolling). |
 | `fixed_left` | int | `0` | Visible columns pinned outside horizontal scrolling, from the left. |
 | `fixed_right` | int | `0` | Visible columns pinned outside horizontal scrolling, from the right. |
 | `indent_width` | int | — | Indent width per tree level. |
+| `items` | collection | — | The rows, top to bottom. A row nests its own under items. |
 | `key_width` | int | `20` | Key column width in text cells (scroll mode). |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected visible-row index. |
@@ -103,8 +105,8 @@ treeview — a cell names the row it belongs to by ID rather than sitting
 inside it:
 
 ```
-new treeview children={ new cell item=1 value="x" }
-  ->  treeview: children must be items or columns, got *trinkets.wireCell
+new treeview items={ new cell item=1 value="x" }
+  ->  treeview: items must be items, got *trinkets.wireCell
 ```
 
 There is no fourth part. The tree column — the one holding the captions and
@@ -113,12 +115,12 @@ the indentation — is not a `column` object; it is the treeview itself, and
 
 ## Items
 
-Rows are children of the shared virtual `item` type, the same one
+Rows go in `items=`, each one the shared virtual `item` type, the same one
 [ListView](ListView) and [ComboBox](ComboBox) use. Here it may nest:
 
 ```
-new treeview children={
-	new item caption="Fruit" expanded children={
+new treeview items={
+	new item caption="Fruit" expanded items={
 		new item caption="Apple"
 		new item caption="Pear"
 	}
@@ -134,9 +136,9 @@ Items are addressable after they are built. A correlation key on a nested
 item reaches it by path:
 
 ```
-tv=new treeview children={
+tv=new treeview items={
 	a=new item caption="Report.txt"
-	b=new item caption="Folder" children={
+	b=new item caption="Folder" items={
 		c=new item caption="inner.txt"
 	}
 }
@@ -148,7 +150,7 @@ destroy tv.a
 `set` on a live item takes effect immediately, including new children:
 
 ```
-set tv.b children={ new item caption="late" }
+set tv.b items={ new item caption="late" }
 ```
 
 appends to a branch that is already on screen.
@@ -158,9 +160,10 @@ appends to a branch that is already on screen.
 A column is a description of a slice of the grid, not a container of values:
 
 ```
-new treeview showheader children={
+new treeview showheader columns={
 	new column id=size caption="Size" width=10 align=right sortable numeric
 	new column id=kind caption="Kind" width=12
+} items={
 	new item caption="Report.txt"
 }
 ```
@@ -209,10 +212,11 @@ takes two batches. Build the shape, read the IDs out of the reply, then send
 the values:
 
 ```
-tv=new treeview caption="Name" showheader children={
+tv=new treeview caption="Name" showheader columns={
 	sizec=new column id=size caption="Size" width=10 align=right
+} items={
 	a=new item caption="Report.txt"
-	b=new item caption="Folder" expanded children={
+	b=new item caption="Folder" expanded items={
 		c=new item caption="inner.txt"
 	}
 }
@@ -261,11 +265,12 @@ as though they had been written out directly.
 <!-- /ktkdoc -->
 
 ```
-new treeview children={
+new treeview columns={
 	new collection children={
 		new column id=a caption="A" width=5
 		new column id=b caption="B" width=6
 	}
+} items={
 	new item caption="row"
 }
 ```
@@ -292,7 +297,7 @@ A click cycles three states, and each one raises `sort`:
 `sortedby` is the column index, and **`-1` is the key column**:
 
 ```
-new treeview sorted sortedby=-1 children={ … }    # sorted by name
+new treeview sorted sortedby=-1 items={ … }    # sorted by name
 ```
 
 `sort` is a *request*, not a report of work done. The treeview re-orders its
@@ -336,8 +341,9 @@ kinds=new collection children={
 	new option key=png value="PNG image"
 	new option key=txt value="Text"
 }
-tv=new treeview editable children={
+tv=new treeview editable columns={
 	kindc=new column id=kind caption="Kind" editable
+} items={
 	a=new item caption="file"
 }
 ```
@@ -417,13 +423,13 @@ The events avoid the problem by carrying both: `item` is the identity, and
 `selected` is where it happens to be sitting. Track the item.
 
 `selected` has [ListView](ListView)'s ordering rule too — it indexes rows that
-must exist already, so it belongs after `children`, not before:
+must exist already, so it belongs after `items`, not before:
 
 ```
-new treeview selected=1 children={new item caption="a"; new item caption="b"}
+new treeview selected=1 items={new item caption="a"; new item caption="b"}
   ->  selected = 0
 
-new treeview children={new item caption="a"; new item caption="b"} selected=1
+new treeview items={new item caption="a"; new item caption="b"} selected=1
   ->  selected = 1
 ```
 

@@ -4,7 +4,7 @@ Two panes with a divider the user can drag.
 
 ```
 s=new splitter orientation=horizontal position=0.3 children={
-	new listview children={ new item caption="Alpha" }
+	new listview items={ new item caption="Alpha" }
 	new panel layout=vbox children={ new label caption="Details" }
 }
 ```

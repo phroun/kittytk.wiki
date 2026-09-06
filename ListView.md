@@ -3,7 +3,7 @@
 A single-column list of selectable rows.
 
 ```
-l=new listview children={
+l=new listview items={
 	new item caption="Alpha"
 	new item caption="Beta"
 	new item caption="Gamma"
@@ -17,15 +17,15 @@ l=new listview children={
 <!-- ktkdoc:props listview -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `children` | collection | — | The rows in the list. |
+| `items` | collection | — | The rows in the list. |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected row index (-1 = none). |
 <!-- /ktkdoc -->
 
 Plus the [common properties](Common-Properties).
 
-Rows are children of the shared virtual `item` type, whose `caption` is the
-row text. The same `item` builds a [TreeView](TreeView) and a
+Rows go in `items=`, each one the shared virtual `item` type, whose
+`caption` is the row text. The same `item` builds a [TreeView](TreeView) and a
 [ComboBox](ComboBox); nesting items is a tree's business, and a list rejects
 it.
 
@@ -33,8 +33,8 @@ it.
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Row or node display text. |
-| `children` | collection | — | Nested items, which make this one a tree node. |
 | `expanded` | flag | `false` | Node expanded (tree nodes). |
+| `items` | collection | — | Nested items, which make this one a tree node. |
 <!-- /ktkdoc -->
 
 `expanded` is there because the type is shared. It means something to a tree
@@ -73,10 +73,10 @@ the order they are written. Out of order it does **not** error — it quietly
 lands somewhere else:
 
 ```
-new listview selected=2 children={new item caption="A"; new item caption="B"; new item caption="C"}
+new listview selected=2 items={new item caption="A"; new item caption="B"; new item caption="C"}
   ->  selected = 0
 
-new listview children={new item caption="A"; new item caption="B"; new item caption="C"} selected=2
+new listview items={new item caption="A"; new item caption="B"; new item caption="C"} selected=2
   ->  selected = 2
 ```
 
@@ -90,7 +90,7 @@ good, because a template's children are applied before any instance's
 properties:
 
 ```
-template Sizes=listview children={
+template Sizes=listview items={
 	new item caption="Small"
 	new item caption="Medium"
 	new item caption="Large"
@@ -137,7 +137,7 @@ They are not two features that combine. They write the same state, so the
 last one written wins:
 
 ```
-new listview ledger !alternate_rows children={new item caption="A"}
+new listview ledger !alternate_rows items={new item caption="A"}
   ->  banding off
 ```
 

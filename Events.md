@@ -54,7 +54,7 @@ unsub <target> [event ...]
 **With event names**, several at once, written bare:
 
 ```
-l=new listview children={
+l=new listview items={
 	new item caption="Alpha"
 	new item caption="Beta"
 }

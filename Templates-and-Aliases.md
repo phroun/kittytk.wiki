@@ -100,7 +100,7 @@ author's to get right. A template applies its children before any instance's
 properties, so the ordering holds at every use:
 
 ```
-template Sizes=listview children={
+template Sizes=listview items={
 	new item caption="Small"
 	new item caption="Medium"
 	new item caption="Large"
@@ -111,7 +111,7 @@ lv=new Sizes selected=2
 selects the third row. The same ordering applies **inside** the template —
 
 ```
-template Bad=listview selected=2 children={new item caption="A"; new item caption="B"}
+template Bad=listview selected=2 items={new item caption="A"; new item caption="B"}
 ```
 
 — and that fails as silently as it does anywhere else, so keep a template's

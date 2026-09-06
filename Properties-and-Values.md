@@ -164,8 +164,8 @@ Properties apply left to right, and a property that refers to children has to
 come after them:
 
 ```
-new listview selected=2 children={ … }   # selected lands on 0
-new listview children={ … } selected=2   # selected lands on 2
+new listview selected=2 items={ … }   # selected lands on 0
+new listview items={ … } selected=2   # selected lands on 2
 ```
 
 Neither errors. See [ListView](ListView) for the full account and the

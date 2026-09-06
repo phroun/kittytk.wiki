@@ -50,14 +50,14 @@ destroy w
 statements are separated by newlines or `;` — **not by spaces**:
 
 ```
-new listview children={new item caption="A"; new item caption="B"}
+new listview items={new item caption="A"; new item caption="B"}
 ```
 
 Two statements separated only by spaces are read as one. The second `new`
 lands where a property name belongs, so the error names it as one:
 
 ```
-new listview children={new item caption="A"  new item caption="B"}
+new listview items={new item caption="A"  new item caption="B"}
   ->  property "new" is not supported by this type
 ```
 
@@ -162,8 +162,8 @@ set p bg=red
 it looks: a property that refers to children has to come after them.
 
 ```
-new listview selected=2 children={ … }   # selected lands on 0
-new listview children={ … } selected=2   # selected lands on 2
+new listview selected=2 items={ … }   # selected lands on 0
+new listview items={ … } selected=2   # selected lands on 2
 ```
 
 Neither errors. [ListView](ListView) has the full account, and
@@ -186,7 +186,7 @@ that takes only a particular kind says that:
 new button children={ new label caption="x" }
   ->  this type does not accept children
 
-new listview children={ new label caption="x" }
+new listview items={ new label caption="x" }
   ->  listview: children must be items, got *trinkets.Label
 ```
 

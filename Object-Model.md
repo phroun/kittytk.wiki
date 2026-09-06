@@ -24,7 +24,7 @@ a `dockentry`, an `option`. They carry no trinket identity, so they take
 **none** of the common properties:
 
 ```
-new listview children={ new item caption="a" bg=blue }
+new listview items={ new item caption="a" bg=blue }
   ->  property "bg" is not supported by this type
 ```
 
@@ -41,7 +41,7 @@ Trinkets and virtual objects draw ids from the **same allocator**, so an id
 identifies exactly one object whatever kind it is:
 
 ```
-lv=new listview children={ i=new item caption="row" }
+lv=new listview items={ i=new item caption="row" }
 iid=lv.i
   ->  lv = 4, iid = 5
 ```
@@ -82,7 +82,7 @@ business, and refusing is the normal case:
 new button children={ new label caption="x" }
   ->  this type does not accept children
 
-new listview children={ new label caption="x" }
+new listview items={ new label caption="x" }
   ->  listview: children must be items, got *trinkets.Label
 ```
 
@@ -149,7 +149,7 @@ A virtual child can be destroyed on its own, which is the ordinary way to
 remove one row or one entry:
 
 ```
-lv=new listview children={
+lv=new listview items={
 	a=new item caption="Alpha"
 	b=new item caption="Beta"
 }
