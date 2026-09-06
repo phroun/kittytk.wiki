@@ -46,6 +46,28 @@ reports a height-for-width — a wrapping [Label](Label), a nested box containin
 one — is asked for its height at its allocated width rather than at its
 unwrapped hint, so a paragraph that wraps to four lines is given four lines.
 
+On a character grid every child is a whole number of rows tall, and starts on
+one. What a child is measured at is rounded **up** to the row it needs, and what
+a room too small for its children can pay for is rounded down — a room that is
+short is short, and quantizing settles where the boundaries fall rather than who
+gets clipped.
+
+## Packing a column to one end
+
+There is no separate "add a stretch" statement: a [Spacer](Spacer) with a
+`stretch` is one.
+
+```
+new panel layout=vbox children={
+	new label caption="Ready."
+	new spacer stretch=1
+	new button caption="Close"
+}
+```
+
+One spacer first pushes everything below it down; one at each end centres the
+run. A spacer with `height` instead of `stretch` is a fixed gap.
+
 ## Spacing and margins
 
 `spacing` is the gap between children, in units, and is **rounded down to a whole
@@ -55,8 +77,8 @@ row** — a box on a character grid cannot open half a row between two children.
 new panel layout=vbox spacing=16 children={ … }
 ```
 
-Contents margins are Go-side (`SetContentsMargins`); they inset the whole column
-within the panel's bounds.
+A box has no wire spelling for contents margins. Where a column needs to be
+inset from its panel, put it in a panel that has one.
 
 ## Decoration is set aside before anything is aligned
 
@@ -66,31 +88,9 @@ runs, so a trailing-aligned neighbour stops where the button's *cap* stops rathe
 than reaching into the shadow's column, and a centred child is centred on the
 content rather than on the content plus somebody else's shadow.
 
-## Go API
-
-```go
-l := layout.NewVBoxLayout()          // or NewBoxLayout(core.Vertical)
-panel.SetLayoutManager(l)
-
-l.AddTrinket(w)                      // takes the child's own stretch/alignment hints
-l.AddTrinketWithStretch(w, 1)
-l.AddStretch(1)                      // a stretching spacer
-l.AddSpacing(16)                     // a fixed gap, in units
-l.InsertTrinket(0, w)
-l.RemoveTrinket(w)
-l.SetSpacing(8)
-l.SetContentsMargins(core.UnitMargins{Left: 8, Right: 8})
-```
-
-`AddTrinket` reads `stretch` and the alignment off the child, which is why the
-wire form can put both on the child's own statement.
-
-`ItemAt(i)` returns the `LayoutItem` for direct adjustment (`WithStretch`,
-`WithAlign`); `Count()` reports how many there are.
-
 ## See also
 
 [HBoxLayout](HBoxLayout) — the same manager, laid across ·
 [Direction and Alignment](Direction-and-Alignment) ·
-[GridLayout](GridLayout) · [Panel](Panel) ·
+[GridLayout](GridLayout) · [Panel](Panel) · [Spacer](Spacer) ·
 [Common Properties](Common-Properties#units)
