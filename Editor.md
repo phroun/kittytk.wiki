@@ -180,19 +180,18 @@ already knows. Events report what the user did.
 **Nothing arrives until you `sub`.** An editor you never subscribed to looks
 exactly like an editor that is not working.
 
-**`sub` does not check the event name.** Any word is accepted, and a name
-that does not exist simply never delivers:
+**`sub` checks the event name**, and names what the type does raise:
 
 ```
-sub ed commit     # works
-sub ed comit      # accepted, silently delivers nothing
-sub ed saved      # accepted, silently delivers nothing
+sub ed commit     ->  works
+sub ed comit      ->  sub: editor raises no event named "comit"; it raises cancel, commit, dirty
+sub ed saved      ->  sub: editor raises no event named "saved"; it raises cancel, commit, dirty
 ```
 
 `saved`, `focus`, `blur` and `caret` appear in the older design notes and are
-**not registered on any build today**. Subscribing to them succeeds and gets
-you nothing, which is the same thing a typo gets you. Treat the generated
-event table above as the list that exists.
+**not registered on any build today**, so subscribing to one is refused along
+with the typos. Treat the generated event table above as the list that
+exists.
 
 ## It takes no children
 

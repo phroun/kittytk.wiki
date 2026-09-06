@@ -92,20 +92,28 @@ sub b !click    ->  sub: event names are bare words
 sub             ->  sub: expected a target (key path, object id, or all)
 ```
 
-### The name is not checked
+### The name is checked
 
-`sub` accepts **any** word, including one no type emits. A typo subscribes
-successfully and then delivers nothing, forever:
+`sub` refuses a word the target does not raise, and says what it raises
+instead:
 
 ```
-sub b click     # works
-sub b clik      # accepted, and silently useless
-sub b nosuch    # the same
+sub b click     ->  works
+sub b clik      ->  sub: button raises no event named "clik"; it raises click, command
+sub b nosuch    ->  sub: button raises no event named "nosuch"; it raises click, command
 ```
 
-There is nothing to distinguish that from a trinket that is not firing, so
-check spelling against the type's own page, or against `describe`, which
-reports each type's events and their fields.
+Subscribing to `all` is checked against every registered type, since there is
+no one target to check against:
+
+```
+sub all click   ->  works: some type raises it
+sub all nosuch  ->  sub: no type raises an event named "nosuch"
+```
+
+So a typo is an error at the point you make it rather than a subscription that
+silently delivers nothing. `describe` reports each type's events and their
+fields, and each type's own page lists them.
 
 ## Your own changes do not come back
 

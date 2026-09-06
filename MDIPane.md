@@ -6,7 +6,7 @@ multiple-document interface. The windows are ordinary
 reports what the user does to them.
 
 ```
-p=new mdipane fill="." children={
+p=new mdipane background_char="." children={
 	a=new window title="Report.txt"
 	b=new window title="Notes.txt"
 }
@@ -179,13 +179,14 @@ Order does not matter — the pane sorts them by type, not by position.
 
 ## Background
 
-`fill` is the character painted behind the windows, and it is **exactly one
+`background_char` is the character painted behind the windows, and it is
+**exactly one
 character**:
 
 ```
-new mdipane fill="."
-new mdipane fill=".."     ->  fill: expected exactly one character
-new mdipane fill=""       ->  fill: expected exactly one character
+new mdipane background_char="."
+new mdipane background_char=".."  ->  background_char: expected exactly one character
+new mdipane background_char=""    ->  background_char: expected exactly one character
 ```
 
 `pattern` draws a patterned background instead. A background content trinket

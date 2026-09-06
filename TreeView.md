@@ -262,7 +262,7 @@ as though they had been written out directly.
 
 ```
 new treeview children={
-	new collection of=columns children={
+	new collection children={
 		new column id=a caption="A" width=5
 		new column id=b caption="B" width=6
 	}
@@ -332,7 +332,7 @@ A column can offer a fixed set of choices instead of free text. The options
 are a collection, and the column points at it:
 
 ```
-kinds=new collection of=options children={
+kinds=new collection children={
 	new option key=png value="PNG image"
 	new option key=txt value="Text"
 }
