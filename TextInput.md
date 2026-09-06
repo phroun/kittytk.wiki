@@ -38,7 +38,11 @@ Set at construction, or later with `set`.
 <!-- ktkdoc:props textinput -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `echo` | `normal` \| `password` \| `none` | `normal` | How the content is painted: normally, masked (see mask), or not at all. A masked field also reports itself as a password field to a screen reader. |
+| `mask` | string | `•` | The single character echo=password paints for each rune. Blank restores the default bullet; only the first character is used. |
+| `max_length` | int | `-1` | Longest content the field accepts, in runes. -1 is no limit. |
 | `placeholder` | string | — | Placeholder text shown when empty. |
+| `readonly` | flag | `false` | Content can be read and selected but not edited. |
 | `text` | string | — | Editable content (server-authoritative). |
 <!-- /ktkdoc -->
 
@@ -59,6 +63,13 @@ Plus the [common properties](Common-Properties) every trinket carries:
 |---|---|---|
 | `trinket` | uint | The field's object ID. |
 | `text` | string | The full new content. |
+
+**`complete`** — The person typing said they are done with the field — Return, or whatever else the keymap makes mean trinket_activate here. Not a submit: nothing is sent anywhere and the field is still editable, still holding its text, which it carries so a handler need not read it back.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `trinket` | uint | The field's object ID. |
+| `text` | string | The content at the moment it was completed. |
 <!-- /ktkdoc -->
 
 `change` does **not** fire for a `set text=…` from the client; only user edits

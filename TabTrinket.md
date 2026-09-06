@@ -20,6 +20,7 @@ t=new tabs children={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `background` | color | — | Tab body background color. |
+| `children` | collection | — | The tabs on the strip, in order. |
 | `closable` | flag | `false` | Show per-tab close buttons. |
 | `movable` | flag | `false` | Allow reordering tabs by drag. |
 | `position` | `top` \| `bottom` \| `left` \| `right` | — | Tab strip edge. |
@@ -34,6 +35,7 @@ Plus the [common properties](Common-Properties).
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Tab label text. |
+| `children` | collection | — | The one trinket this tab shows. |
 <!-- /ktkdoc -->
 
 `tab` is a virtual type — a page of the strip rather than a trinket placed on

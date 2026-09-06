@@ -17,7 +17,7 @@ l=new listview children={
 <!-- ktkdoc:props listview -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `alternate_rows` | flag | `false` | Ledger-band non-selected rows. Same switch as ledger; prefer ledger. |
+| `children` | collection | — | The rows in the list. |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected row index (-1 = none). |
 <!-- /ktkdoc -->
@@ -33,6 +33,7 @@ it.
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Row or node display text. |
+| `children` | collection | — | Nested items, which make this one a tree node. |
 | `expanded` | flag | `false` | Node expanded (tree nodes). |
 <!-- /ktkdoc -->
 

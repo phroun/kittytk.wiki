@@ -17,6 +17,7 @@ sa=new scrollarea children={
 <!-- ktkdoc:props scrollarea -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `children` | collection | — | The one trinket this area scrolls. |
 | `resizable` | flag | `false` | Content tracks viewport width |
 | `scroll_x` | int | — | Horizontal scroll offset |
 | `scroll_y` | int | — | Vertical scroll offset |

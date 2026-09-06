@@ -18,6 +18,7 @@ sub d.e click
 <!-- ktkdoc:props dockrow -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `children` | collection | — | The entries on this row. |
 | `entry_width` | int | — | Width of each dock entry in units |
 <!-- /ktkdoc -->
 

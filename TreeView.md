@@ -22,6 +22,7 @@ t=new treeview caption="Name" showheader treelines children={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Header caption over the key (tree) column. |
+| `children` | collection | — | The rows and the columns they are read across. |
 | `descending` | flag | `false` | Sort direction indicator points down. |
 | `editable` | flag | `false` | The key (tree) column joins the row editor (edits the item caption). |
 | `fit_width` | flag | `true` | Squeeze columns to the width (no horizontal scrolling). |
@@ -169,12 +170,13 @@ new treeview showheader children={
 |---|---|---|---|
 | `align` | `left` \| `center` \| `right` | `left` | Cell text alignment. |
 | `caption` | string | — | Header caption. |
+| `children` | collection | — | This column's values, one per item. |
 | `editable` | flag | `false` | Cells in this column can be edited in place (Enter opens the row editor). |
 | `enum` | int | — | Wire ID of a collection of option objects; the cell editor becomes a choice box. |
 | `enum_store` | `key` \| `value` | `value` | What a chosen option stores in the data field (cells always DISPLAY the option value). |
 | `hidden` | flag | `false` | Column is not displayed. |
-| `id` | word | — | Stable key cell values are stored under. |
-| `max_width` | int | `0` | Maximum width in text cells (0 = unbounded). |
+| `id` | word | — | Stable key cell values are stored under. Must differ from every other column's on the same treeview, blank included. |
+| `max_width` | int | `-1` | Widest the column may be dragged, in text cells. -1 is no limit; a maximum below min_width loses to it. |
 | `min_width` | int | `3` | Minimum width in text cells. |
 | `numeric` | flag | `false` | Sort by each cell's numeric equivalent (parsed once per value). |
 | `optional` | flag | `true` | Column appears in the [=] show/hide chooser. |
@@ -255,7 +257,7 @@ as though they had been written out directly.
 <!-- ktkdoc:props collection -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `of` | word | — | Advisory member kind (columns, cells, ...). |
+| `children` | collection | — | The grouped objects, in order. |
 <!-- /ktkdoc -->
 
 ```

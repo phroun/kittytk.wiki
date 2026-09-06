@@ -18,6 +18,7 @@ w=new window title="My App" width=480 height=288 main children={
 <!-- ktkdoc:props window -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `children` | collection | — | The one trinket this window shows. |
 | `denomination` | int | — | Row height override in units (0 clears) |
 | `font` | string | — | Window font override ("default" clears) |
 | `frameless` | flag | `false` | Draw no frame around the window. |

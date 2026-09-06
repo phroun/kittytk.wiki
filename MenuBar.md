@@ -38,7 +38,9 @@ parts goes in a [Panel](Panel) — asking for two is an error that says so.
 ### `menubar`
 
 <!-- ktkdoc:props menubar -->
-`menubar` takes no properties of its own.
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `children` | collection | — | The menus on the bar; where each lands is its wellknown or after. |
 <!-- /ktkdoc -->
 
 It is a container and nothing else — no properties, no events, and none of
@@ -52,6 +54,7 @@ anywhere. Everything worth setting is on the `menu`s inside it.
 |---|---|---|---|
 | `after` | string | — | Place this untagged menu after a well-known slot (e.g. after="file") |
 | `caption` | string | — | Menu title (& marks accelerator) |
+| `children` | collection | — | The items on this menu, top to bottom. |
 | `wellknown` | string | — | System role tag: app/file/edit/format/view/window/help |
 <!-- /ktkdoc -->
 
@@ -64,6 +67,7 @@ anywhere. Everything worth setting is on the `menu`s inside it.
 | `caption` | string | — | Item label (& marks accelerator) |
 | `checkable` | flag | `false` | Item can be checked |
 | `checked` | flag | `false` | Checked state |
+| `children` | collection | — | Items that grow a submenu under this one. |
 | `enabled` | flag | `true` | Item is enabled |
 | `inplace` | flag | `false` | Activation acts in place: the menu stays open. |
 | `separator` | flag | `false` | Render as a separator line |

@@ -20,8 +20,9 @@ sub p active
 <!-- ktkdoc:props mdipane -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `background_char` | string | — | Background fill character |
 | `cascade` | flag | — | Cascade the hosted windows |
-| `fill` | string | — | Background fill character |
+| `children` | collection | — | The windows this pane hosts, and one trinket behind them. |
 | `minimize` | int | — | Minimize a hosted window by id |
 | `next` | flag | — | Activate the next window |
 | `pattern` | flag | `false` | Draw a pattern background |

@@ -25,7 +25,7 @@ runs left to right, `rows={…}` runs top to bottom.
 |---|---|---|---|
 | `id` | word | — | Name children place themselves by (row=, column=). Blank leaves the band reachable only by its position. |
 | `max_size` | units | `-1` | How far the band grows, in units. -1 is no limit; 0 collapses the track while its boundaries stay. |
-| `min_size` | units | `0` | Floor across the band — width for a column, height for a row — in units. |
+| `min_size` | units | `0` | Floor across the band -- width for a column, height for a row -- in units. |
 | `stretch` | int | `0` | Weight with which this band takes what is left over; 0 takes none of it. |
 <!-- /ktkdoc -->
 

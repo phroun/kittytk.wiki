@@ -31,6 +31,7 @@ sb=new statusbar children={ new section text="Ready" stretch }
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `align` | `left` \| `center` \| `right` | — | Text alignment within section |
+| `children` | collection | — | Separately colored runs, which replace the section's own text. |
 | `stretch` | flag | — | Section grows to fill space |
 | `text` | string | — | Section text (spans take precedence) |
 | `width` | int | — | Section width in units |

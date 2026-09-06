@@ -10,19 +10,29 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `acc_name` | string | — | Accessibility name announced by screen readers. |
-| `align` | `fill` \| `left` \| `center` \| `right` \| `top` \| `middle` \| `bottom` | — | Layout alignment of this item in its cell. |
+| `basis` | units | `-1` | Size a flex child starts from, in units. -1 takes it from the child; 0 sizes it by its grow factor alone. |
 | `bg` | color | `inherited` | Background color (named or "#rrggbb"). |
+| `column` | int | `0` | Grid column this child occupies: an index, or the id of a band. |
+| `column_span` | int | `1` | How many grid columns this child covers. |
 | `column_units` | units | `inherited` | Units one grid column spans (denomination override). |
+| `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Side text begins on, here and below; inherit takes it from the container. |
 | `enabled` | flag | `true` | Whether the trinket accepts input. |
 | `fg` | color | `inherited` | Text/foreground color (named or "#rrggbb"). |
+| `fill` | `none` \| `h` \| `v` \| `both` | `both` | Which axes this item grows to fill the space it is given. |
 | `font` | `ui-text` \| `ui-term` \| `Monday` \| `Tuesday` \| `Black Serif` \| `Double-Struck` \| `Bold Fraktur` \| `Bold Italic` \| `Fraktur` \| `Bold Script` \| `Black Sans` \| `Black Italic` \| `Italic` | `inherited` | Font family for this trinket's text (graphical: a family or the ui-* tree; text backend: Monday, Tuesday, or a cipher style). |
-| `max_height` | units | — | Maximum height, in units. |
-| `max_width` | units | — | Maximum width, in units. |
+| `grow` | float | `0` | Share of a flex line's leftover space this child takes. |
+| `halign` | `textbegin` \| `textend` \| `layoutbegin` \| `layoutend` \| `center` \| `opticalleft` \| `opticalright` | `center` | Where this item sits horizontally when it does not fill. |
+| `max_height` | units | `-1` | Tallest this trinket grows, in units. -1 is no limit; 0 collapses it while it keeps its place. |
+| `max_width` | units | `-1` | Widest this trinket grows, in units. -1 is no limit; 0 collapses it while it keeps its place. |
 | `min_height` | units | — | Minimum height, in units. |
 | `min_width` | units | — | Minimum width, in units. |
 | `name` | string | — | Debug/tooling label; not identity. |
+| `row` | int | `0` | Grid row this child occupies: an index, or the id of a band. |
+| `row_span` | int | `1` | How many grid rows this child covers. |
 | `row_units` | units | `inherited` | Units one grid row spans (denomination override). |
+| `shrink` | float | `1` | Share of a flex line's shortfall this child gives up; never below its minimum. |
 | `stretch` | int | `0` | Layout stretch factor relative to siblings. |
+| `valign` | `top` \| `middle` \| `bottom` | `middle` | Where this item sits vertically when it does not fill. |
 | `visible` | flag | `true` | Whether the trinket is shown. |
 <!-- /ktkdoc -->
 

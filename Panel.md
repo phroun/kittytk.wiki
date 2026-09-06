@@ -18,10 +18,17 @@ p=new panel layout=vbox spacing=0 children={
 <!-- ktkdoc:props panel -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `align_items` | `stretch` \| `begin` \| `end` \| `center` | `stretch` | Where flex children sit across the line; a child's own alignment wins. |
 | `border` | flag | `false` | Draw a border around the panel |
 | `border_style` | `single` \| `double` \| `rounded` \| `heavy` \| `ascii` | — | Border line style |
+| `children` | collection | — | Trinkets this one contains. |
+| `columns` | collection | — | The grid's columns, in order, left to right. |
 | `fixed_width` | int | — | Fixed panel width in units |
-| `layout` | `vbox` \| `hbox` \| `none` | — | Child layout manager |
+| `flex_direction` | `row` \| `row_reverse` \| `column` \| `column_reverse` | `row` | Flex main axis, and whether it runs backwards. |
+| `flex_wrap` | `none` \| `wrap` \| `wrap_reverse` | `none` | Whether a flex run breaks into further lines when it overflows. |
+| `justify` | `begin` \| `end` \| `center` \| `space_between` \| `space_around` \| `space_evenly` | `begin` | Where a flex line's leftover space along the main axis goes. |
+| `layout` | `vbox` \| `hbox` \| `grid` \| `flex` \| `none` | — | Child layout manager |
+| `rows` | collection | — | The grid's rows, in order, top to bottom. |
 | `spacing` | int | — | Spacing between laid-out children |
 <!-- /ktkdoc -->
 

@@ -17,6 +17,7 @@ s=new splitter orientation=horizontal position=0.3 children={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Optional divider title. |
+| `children` | collection | — | Trinkets this one contains. |
 | `orientation` | `horizontal` \| `vertical` | — | Split direction. |
 | `position` | float | — | Divider ratio (0.0-1.0). |
 <!-- /ktkdoc -->
