@@ -125,16 +125,19 @@ form=new panel layout=vbox direction=rtl children={
 
 ## Which layouts read them
 
-| Layout | Wire spelling | `stretch` | `halign` / `valign` / `fill` |
+| Layout | Wire spelling | Divides its run by | `halign` / `valign` / `fill` |
 |---|---|---|---|
-| [VBoxLayout](VBoxLayout) | `layout=vbox` | yes | cross axis only — `halign` and `fill=h` |
-| [HBoxLayout](HBoxLayout) | `layout=hbox` | yes | cross axis only — `valign` and `fill=v` |
-| [GridLayout](GridLayout) | — | row/column stretch instead | both axes |
-| [FlexLayout](FlexLayout) | — | no | no — it has its own alignment |
+| [VBoxLayout](VBoxLayout) | `layout=vbox` | `stretch` | cross axis only — `halign` and `fill=h` |
+| [HBoxLayout](HBoxLayout) | `layout=hbox` | `stretch` | cross axis only — `valign` and `fill=v` |
+| [GridLayout](GridLayout) | `layout=grid` | a band's `stretch` | both axes |
+| [FlexLayout](FlexLayout) | `layout=flex` | `grow` and `shrink` | cross axis only, over `align_items` |
 
 A box divides its **main** axis by size hints and `stretch`; alignment speaks
 only for the **cross** axis. A grid places both axes, so a grid item can fill its
-column and still sit at the top of its row.
+column and still sit at the top of its row. A flex divides its run by what each
+child says it will grow and shrink by, and reads the child's own alignment
+across the line — falling back to the container's `align_items` for the children
+that say nothing.
 
 ## Text inside a label
 
