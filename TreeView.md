@@ -23,14 +23,13 @@ t=new treeview caption="Name" showheader treelines columns={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Header caption over the key (tree) column. |
-| `columns` | collection | — | The columns the rows are read across, left to right. |
+| `children` | collection | — | The rows and the columns they are read across. |
 | `descending` | flag | `false` | Sort direction indicator points down. |
 | `editable` | flag | `false` | The key (tree) column joins the row editor (edits the item caption). |
 | `fit_width` | flag | `true` | Squeeze columns to the width (no horizontal scrolling). |
 | `fixed_left` | int | `0` | Visible columns pinned outside horizontal scrolling, from the left. |
 | `fixed_right` | int | `0` | Visible columns pinned outside horizontal scrolling, from the right. |
 | `indent_width` | int | — | Indent width per tree level. |
-| `items` | collection | — | The rows, top to bottom. A row nests its own under items. |
 | `key_width` | int | `20` | Key column width in text cells (scroll mode). |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected visible-row index. |

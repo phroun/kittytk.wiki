@@ -18,8 +18,8 @@ c=new combobox items={
 <!-- ktkdoc:props combobox -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `children` | collection | — | The choices in the dropdown. |
 | `editable` | flag | `false` | Allow typing a custom value. |
-| `items` | collection | — | The choices in the dropdown. |
 | `max_visible` | int | — | Max dropdown rows shown. |
 | `placeholder` | string | — | Empty-field hint text. |
 | `selected` | int | `-1` | Selected index (-1 = none). |

@@ -17,7 +17,7 @@ l=new listview items={
 <!-- ktkdoc:props listview -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `items` | collection | — | The rows in the list. |
+| `children` | collection | — | The rows in the list. |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected row index (-1 = none). |
 <!-- /ktkdoc -->
@@ -33,8 +33,8 @@ it.
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Row or node display text. |
+| `children` | collection | — | Nested items, which make this one a tree node. |
 | `expanded` | flag | `false` | Node expanded (tree nodes). |
-| `items` | collection | — | Nested items, which make this one a tree node. |
 <!-- /ktkdoc -->
 
 `expanded` is there because the type is shared. It means something to a tree
