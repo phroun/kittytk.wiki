@@ -45,6 +45,29 @@ after that is divided by `stretch`:
 A child whose horizontal size policy is `expanding` takes the leftover whether or
 not a stretch was written on it.
 
+On a character grid every child is a whole number of columns wide, and starts on
+one. What a child is measured at is rounded **up** to the column it needs, and
+what a room too small for its children can pay for is rounded down — a room that
+is short is short, and quantizing settles where the boundaries fall rather than
+who gets clipped.
+
+## Packing a row to one end
+
+There is no separate "add a stretch" statement: a [Spacer](Spacer) with a
+`stretch` is one.
+
+```
+new panel layout=hbox children={
+	new button caption="Help"
+	new spacer stretch=1
+	new button caption="OK"
+	new button caption="Cancel"
+}
+```
+
+One spacer first pushes everything trailing; one at each end centres the run.
+A spacer with `width` instead of `stretch` is a fixed gap.
+
 ## Spacing, and the gap around inline trinkets
 
 `spacing` is in units and is **rounded down to a whole column** — a box on a
@@ -63,8 +86,8 @@ blocks — and gives them their own breathing room instead:
 It is what keeps a row of checkboxes and labels from running together, and it is
 why a row of them is wider than the arithmetic of `spacing` alone suggests.
 
-Contents margins are Go-side (`SetContentsMargins`); they inset the whole row
-within the panel's bounds.
+A box has no wire spelling for contents margins. Where a row needs to be inset
+from its panel, put it in a panel that has one.
 
 ## The shadow row is not a row to sit on
 
@@ -78,22 +101,6 @@ row taller by the row it asked for. That row is set aside before alignment runs:
 
 Without that, a one-row field beside a button sat half a row low, or grew to two
 rows, for a row that only existed because of somebody else's shadow.
-
-## Go API
-
-```go
-l := layout.NewHBoxLayout()          // or NewBoxLayout(core.Horizontal)
-panel.SetLayoutManager(l)
-
-l.AddTrinket(w)                      // takes the child's own stretch/alignment hints
-l.AddTrinketWithStretch(w, 1)
-l.AddStretch(1)                      // a stretching spacer: pushes what follows along
-l.AddSpacing(16)                     // a fixed gap, in units
-l.SetSpacing(8)
-```
-
-`AddStretch` is how a row is packed to one end: a stretching spacer first pushes
-everything trailing, one at each end centres the run.
 
 ## See also
 
