@@ -22,7 +22,7 @@ the rest.
 ```
 new panel layout=vbox children={
 	new textinput                                   # fills the width
-	new button caption="OK" halign=textend fill=none # its own width, trailing edge
+	new button caption="OK" halign=textopposite fill=none # its own width, trailing edge
 }
 ```
 
@@ -32,7 +32,7 @@ words and which direction each is stated against.
 **A column does not turn over.** Rows run top to bottom in every direction, so
 `direction=rtl` has nothing to say about the order of a column's children. It
 speaks across the column instead, through each child's `halign`: a
-`halign=layoutbegin` child sits on the right in a right-to-left form and the left
+`halign=layoutnatural` child sits on the right in a right-to-left form and the left
 in a left-to-right one.
 
 ## Heights

@@ -14,7 +14,7 @@ new label caption="Find what:"
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Displayed text (may contain newlines). |
-| `text_align` | `textbegin` \| `textend` \| `layoutbegin` \| `layoutend` \| `center` \| `opticalleft` \| `opticalright` | `textbegin` | Text alignment within the label. |
+| `text_align` | `textnatural` \| `textopposite` \| `layoutnatural` \| `layoutopposite` \| `center` \| `opticalleft` \| `opticalright` | `textnatural` | Text alignment within the label. |
 | `text_direction` | `auto` \| `ltr` \| `rtl` | `auto` | Which way this trinket's own text runs (auto reads the text). |
 | `wrap` | flag | `false` | Word-wrap text (enables height-for-width). |
 <!-- /ktkdoc -->

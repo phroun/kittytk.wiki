@@ -19,11 +19,12 @@ t=new tabs children={
 <!-- ktkdoc:props tabs -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `align` | `natural` \| `center` \| `opposite` | `natural` | Where the tabs sit along a strip with room to spare: packed at the end the run starts from, centred, or packed at the far end. A strip that has to scroll has no slack to place and ignores this. |
 | `background` | color | — | Tab body background color. |
 | `children` | collection | — | The tabs on the strip, in order. |
 | `closable` | flag | `false` | Show per-tab close buttons. |
 | `movable` | flag | `false` | Allow reordering tabs by drag. |
-| `position` | `top` \| `bottom` \| `left` \| `right` | — | Tab strip edge. |
+| `position` | `top` \| `bottom` \| `side` \| `sideopposite` \| `opticalleft` \| `opticalright` | — | Which edge the tab strip stands on. side is the edge the direction reads from and sideopposite the far one; the optical pair names a side of the screen outright. |
 | `selected` | int | `0` | Active tab index. |
 <!-- /ktkdoc -->
 

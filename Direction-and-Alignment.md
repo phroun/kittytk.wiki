@@ -1,8 +1,8 @@
 Three properties place a trinket in the space its layout gives it, and two more
-say which way "begin" and "end" point.
+say which way "natural" and "opposite" point.
 
 ```
-new label caption="Name:" halign=textend fill=none
+new label caption="Name:" halign=textopposite fill=none
 new panel layout=vbox direction=rtl children={ … }
 ```
 
@@ -21,7 +21,7 @@ is where it goes without it.
 | Property | Values | Default |
 |---|---|---|
 | `fill` | `none` `h` `v` `both` | `both` |
-| `halign` | `textbegin` `textend` `layoutbegin` `layoutend` `center` `opticalleft` `opticalright` | `center` |
+| `halign` | `textnatural` `textopposite` `layoutnatural` `layoutopposite` `center` `opticalleft` `opticalright` | `center` |
 | `valign` | `top` `middle` `bottom` | `middle` |
 
 So an item nobody says anything about fills both axes, and centres on either one
@@ -36,25 +36,30 @@ new button caption="OK" halign=opticalright fill=v
 new button caption="OK" fill=v halign=opticalright     # the same thing
 ```
 
-## Where "begin" is
+## Where "natural" is
 
 Four of the seven horizontal values are **logical**: they name a side by which
 way text runs there, and swap over in a right-to-left context. Two are
 **optical**: they name a physical side and nothing moves them.
 
+NATURAL is the side a direction reads from — where something goes when nothing
+fights the reading. OPPOSITE is the other side of the same box, and what it is
+opposite TO is the natural side named in the same word: the trinket's own text
+for the text pair, the surrounding layout's for the layout pair.
+
 | `halign` | Left-to-right | Right-to-left | Stated against |
 |---|---|---|---|
-| `textbegin` | left | right | the trinket's **own text** |
-| `textend` | right | left | the trinket's **own text** |
-| `layoutbegin` | left | right | the **container** it sits in |
-| `layoutend` | right | left | the **container** it sits in |
+| `textnatural` | left | right | the trinket's **own text** |
+| `textopposite` | right | left | the trinket's **own text** |
+| `layoutnatural` | left | right | the **container** it sits in |
+| `layoutopposite` | right | left | the **container** it sits in |
 | `center` | centre | centre | nothing |
 | `opticalleft` | left | left | nothing |
 | `opticalright` | right | right | nothing |
 
 The two pairs differ only where the two directions disagree — an English caption
-in a right-to-left form. `textbegin` keeps that caption's left edge; `layoutbegin`
-puts it on the right with everything else in the form.
+in a right-to-left form. `textnatural` keeps that caption's left edge;
+`layoutnatural` puts it on the right with everything else in the form.
 
 `valign` has no logical values. Rows run top to bottom in every direction.
 
@@ -106,7 +111,7 @@ left, and the first strong character decides even when it is not the majority �
 **A string with no strongly directional character in it names nothing.**
 `"1972"`, `"3.14 (%)"` and `""` all have no opinion, which is very common rather
 than a corner case. A trinket with no opinion takes the direction around it, so
-`textbegin` on a numeric label lands exactly where `layoutbegin` would.
+`textnatural` on a numeric label lands exactly where `layoutnatural` would.
 
 Set `text_direction` explicitly where the text is not self-describing — a proper
 name spelled in one script that belongs to prose running the other way.
@@ -115,10 +120,10 @@ name spelled in one script that belongs to prose running the other way.
 
 ```
 form=new panel layout=vbox direction=rtl children={
-	new label caption="שם" halign=textbegin fill=none     # right
-	new label caption="Address" halign=textbegin fill=none # left  — its own text
-	new label caption="1972" halign=textbegin fill=none    # right — no opinion
-	new label caption="Total" halign=layoutbegin fill=none # right — the form's
+	new label caption="שם" halign=textnatural fill=none     # right
+	new label caption="Address" halign=textnatural fill=none # left  — its own text
+	new label caption="1972" halign=textnatural fill=none    # right — no opinion
+	new label caption="Total" halign=layoutnatural fill=none # right — the form's
 	new label caption="⌫" halign=opticalleft fill=none     # left  — pinned
 }
 ```
@@ -170,7 +175,7 @@ against the left edge of whichever cell it landed in.
 ## Text inside a label
 
 [Label](Label)'s `text_align` places the caption inside the label, and takes the
-same seven words, defaulting to `textbegin`. So a Hebrew caption draws from the
+same seven words, defaulting to `textnatural`. So a Hebrew caption draws from the
 right without anything being said about it, and `text_align=opticalleft` pins it
 if that is what you want.
 
@@ -184,9 +189,14 @@ where a caption sits inside it, and which end a layout's run starts from.
 Shaping and painting of right-to-left text are the text engine's own, and were
 already handled — a Hebrew caption has always been shaped and ordered correctly.
 
-Not yet reversed by `direction`: tab order, scroll bar sides, tab-strip
-direction, splitter and dock child order, the side a tree's indent grows from,
-and the rest of the chrome. Those follow the physical layout for now.
+The chrome follows it too: a checkbox's and a radio button's indicator, a
+combobox's arrow and the lane its popup drops in, a scroll area's bars, a
+horizontal progress bar's fill, a splitter's children, a tab strip's run and
+which edge `side` names, and a tree's indent, apparatus, columns and header.
+
+Not yet reversed by `direction`: **tab order** — keyboard focus still traverses
+in the order trinkets were added — and a **dock row's** entries, which are
+placed across the screen even though its arrow keys read the way it does.
 
 ## See also
 

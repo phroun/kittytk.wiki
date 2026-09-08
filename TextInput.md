@@ -43,6 +43,8 @@ Set at construction, or later with `set`.
 | `max_length` | int | `-1` | Longest content the field accepts, in runes. -1 is no limit. |
 | `placeholder` | string | — | Placeholder text shown when empty. |
 | `readonly` | flag | `false` | Content can be read and selected but not edited. |
+| `show_ahead` | int | `2` | How much of the content stays visible past the caret, in characters, when the field is scrolled. |
+| `show_bidi_controls` | flag | `true` | Mark where the line's reading turns and which way each piece of it goes, while the field is focused. An editing aid: an unfocused field shows the plain text. On unless it is turned off. |
 | `text` | string | — | Editable content (server-authoritative). |
 <!-- /ktkdoc -->
 

@@ -6,7 +6,7 @@ need indentation, a header, or a second column, this is the trinket.
 
 ```
 t=new treeview caption="Name" showheader treelines columns={
-	new column id=size caption="Size" width=10 align=right sortable numeric
+	new column id=size caption="Size" width=80 align=opticalright sortable numeric
 } items={
 	new item caption="Report.txt"
 	new item caption="Folder" expanded items={
@@ -23,14 +23,15 @@ t=new treeview caption="Name" showheader treelines columns={
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Header caption over the key (tree) column. |
-| `children` | collection | — | The rows and the columns they are read across. |
+| `columns` | collection | — | The columns the rows are read across, left to right. |
 | `descending` | flag | `false` | Sort direction indicator points down. |
 | `editable` | flag | `false` | The key (tree) column joins the row editor (edits the item caption). |
 | `fit_width` | flag | `true` | Squeeze columns to the width (no horizontal scrolling). |
-| `fixed_left` | int | `0` | Visible columns pinned outside horizontal scrolling, from the left. |
-| `fixed_right` | int | `0` | Visible columns pinned outside horizontal scrolling, from the right. |
+| `fixed_begin` | int | `0` | Visible columns pinned outside horizontal scrolling, counted from where the run begins. |
+| `fixed_end` | int | `0` | Visible columns pinned outside horizontal scrolling, counted from where the run ends. |
 | `indent_width` | int | — | Indent width per tree level. |
-| `key_width` | int | `20` | Key column width in text cells (scroll mode). |
+| `items` | collection | — | The rows, top to bottom. A row nests its own under items. |
+| `key_width` | units | `160` | Key column width in units (scroll mode). |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected visible-row index. |
 | `showheader` | flag | `false` | Show the column header row. |
@@ -160,8 +161,8 @@ A column is a description of a slice of the grid, not a container of values:
 
 ```
 new treeview showheader columns={
-	new column id=size caption="Size" width=10 align=right sortable numeric
-	new column id=kind caption="Kind" width=12
+	new column id=size caption="Size" width=80 align=opticalright sortable numeric
+	new column id=kind caption="Kind" width=96
 } items={
 	new item caption="Report.txt"
 }
@@ -170,22 +171,23 @@ new treeview showheader columns={
 <!-- ktkdoc:props column -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `align` | `left` \| `center` \| `right` | `left` | Cell text alignment. |
+| `align` | `textnatural` \| `textopposite` \| `layoutnatural` \| `layoutopposite` \| `center` \| `opticalleft` \| `opticalright` | `textnatural` | Where a cell's text sits. textnatural/textopposite follow each cell's own script; layoutnatural/layoutopposite follow the column's direction; the optical pair names a side outright. |
 | `caption` | string | — | Header caption. |
 | `children` | collection | — | This column's values, one per item. |
+| `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Which way this column's CONTENT reads; inherit takes the treeview's. Where the column sits among the others is the treeview's to settle. |
 | `editable` | flag | `false` | Cells in this column can be edited in place (Enter opens the row editor). |
 | `enum` | int | — | Wire ID of a collection of option objects; the cell editor becomes a choice box. |
 | `enum_store` | `key` \| `value` | `value` | What a chosen option stores in the data field (cells always DISPLAY the option value). |
 | `hidden` | flag | `false` | Column is not displayed. |
 | `id` | word | — | Stable key cell values are stored under. Must differ from every other column's on the same treeview, blank included. |
-| `max_width` | int | `-1` | Widest the column may be dragged, in text cells. -1 is no limit; a maximum below min_width loses to it. |
-| `min_width` | int | `3` | Minimum width in text cells. |
+| `max_width` | units | `-1` | Widest the column may be dragged, in units. -1 is no limit; a maximum below min_width loses to it. |
+| `min_width` | units | `24` | Minimum width, in units. |
 | `numeric` | flag | `false` | Sort by each cell's numeric equivalent (parsed once per value). |
 | `optional` | flag | `true` | Column appears in the [=] show/hide chooser. |
 | `resizable` | flag | `true` | Header divider drag-resizes this column. |
 | `sortable` | flag | `false` | Header click requests a sort on this column. |
 | `sortproxy` | int | `-1` | Column index whose values actually sort when this column is chosen (-1 = itself). |
-| `width` | int | `8` | Width in text cells. |
+| `width` | units | `64` | Width, in units. |
 <!-- /ktkdoc -->
 
 `id` is what cells are stored under, so give every column one. Values live on
@@ -212,7 +214,7 @@ the values:
 
 ```
 tv=new treeview caption="Name" showheader columns={
-	sizec=new column id=size caption="Size" width=10 align=right
+	sizec=new column id=size caption="Size" width=80 align=opticalright
 } items={
 	a=new item caption="Report.txt"
 	b=new item caption="Folder" expanded items={
@@ -266,8 +268,8 @@ as though they had been written out directly.
 ```
 new treeview columns={
 	new collection children={
-		new column id=a caption="A" width=5
-		new column id=b caption="B" width=6
+		new column id=a caption="A" width=40
+		new column id=b caption="B" width=48
 	}
 } items={
 	new item caption="row"
@@ -441,8 +443,13 @@ there is no horizontal scrolling. Turn it off and the columns keep the widths
 they were given, `key_width` applies to the tree column, and the grid scrolls
 sideways.
 
-`fixed_left` and `fixed_right` pin that many columns outside the scroll, so
-the name stays put while the rest of the row moves.
+`fixed_begin` and `fixed_end` pin that many columns outside the scroll, so
+the name stays put while the rest of the row moves. They count along the run
+rather than across the screen, so `fixed_begin` pins the columns the reader
+starts at whichever way the tree reads.
+
+Every width here is in **units**, the toolkit's own currency, and there are
+eight of them to a character cell — so a column of ten cells is `width=80`.
 
 ## Appearance
 

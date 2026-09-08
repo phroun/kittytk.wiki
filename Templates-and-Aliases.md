@@ -26,11 +26,11 @@ before that instance's own properties.
 ### Instance properties override the template's
 
 ```
-template MyBtn=button halign=textend caption="Click Me" visible
+template MyBtn=button halign=textopposite caption="Click Me" visible
 new MyBtn caption="Other" !visible
 ```
 
-The object receives `halign=textend`, `caption="Click Me"`, `visible`, and then
+The object receives `halign=textopposite`, `caption="Click Me"`, `visible`, and then
 `caption="Other"`, `!visible`. Later wins, so the instance's caption and its
 un-set of `visible` are what survive. This is ordinary property ordering, not
 a special merge rule.

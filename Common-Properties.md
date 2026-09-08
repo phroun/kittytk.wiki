@@ -2,7 +2,7 @@ Every non-virtual type accepts these, on top of whatever it defines itself.
 A trinket page lists only what is particular to that trinket; this is the rest.
 
 ```
-new label caption="Ready" fg=green stretch=1 halign=textbegin
+new label caption="Ready" fg=green stretch=1 halign=textnatural
 new button caption="Cancel" !enabled acc_name="Cancel and close"
 ```
 
@@ -14,14 +14,14 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | `bg` | color | `inherited` | Background color (named or "#rrggbb"). |
 | `column` | int | `0` | Grid column this child occupies: an index, or the id of a band. |
 | `column_span` | int | `1` | How many grid columns this child covers. |
-| `column_units` | units | `inherited` | Units one grid column spans (denomination override). |
-| `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Side text begins on, here and below; inherit takes it from the container. |
+| `column_units` | units | `inherited` | Horizontal unit divisions within one character cell. |
+| `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Side text begins on and a row runs from, here and below; inherit takes it from the container. |
 | `enabled` | flag | `true` | Whether the trinket accepts input. |
 | `fg` | color | `inherited` | Text/foreground color (named or "#rrggbb"). |
 | `fill` | `none` \| `h` \| `v` \| `both` | `both` | Which axes this item grows to fill the space it is given. |
 | `font` | `ui-text` \| `ui-term` \| `Monday` \| `Tuesday` \| `Black Serif` \| `Double-Struck` \| `Bold Fraktur` \| `Bold Italic` \| `Fraktur` \| `Bold Script` \| `Black Sans` \| `Black Italic` \| `Italic` | `inherited` | Font family for this trinket's text (graphical: a family or the ui-* tree; text backend: Monday, Tuesday, or a cipher style). |
 | `grow` | float | `0` | Share of a flex line's leftover space this child takes. |
-| `halign` | `textbegin` \| `textend` \| `layoutbegin` \| `layoutend` \| `center` \| `opticalleft` \| `opticalright` | `center` | Where this item sits horizontally when it does not fill. |
+| `halign` | `textnatural` \| `textopposite` \| `layoutnatural` \| `layoutopposite` \| `center` \| `opticalleft` \| `opticalright` | `center` | Where this item sits horizontally when it does not fill. |
 | `max_height` | units | `-1` | Tallest this trinket grows, in units. -1 is no limit; 0 collapses it while it keeps its place. |
 | `max_width` | units | `-1` | Widest this trinket grows, in units. -1 is no limit; 0 collapses it while it keeps its place. |
 | `min_height` | units | — | Minimum height, in units. |
@@ -29,7 +29,7 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | `name` | string | — | Debug/tooling label; not identity. |
 | `row` | int | `0` | Grid row this child occupies: an index, or the id of a band. |
 | `row_span` | int | `1` | How many grid rows this child covers. |
-| `row_units` | units | `inherited` | Units one grid row spans (denomination override). |
+| `row_units` | units | `inherited` | Vertical unit divisions within one character cell. |
 | `shrink` | float | `1` | Share of a flex line's shortfall this child gives up; never below its minimum. |
 | `stretch` | int | `0` | Layout stretch factor relative to siblings. |
 | `valign` | `top` \| `middle` \| `bottom` | `middle` | Where this item sits vertically when it does not fill. |
@@ -162,7 +162,7 @@ the order written:
 p=new panel layout=vbox children={
 	new label caption="Fixed height"
 	new listview stretch=1                          # takes the leftover room
-	new button caption="OK" halign=textend fill=none
+	new button caption="OK" halign=textopposite fill=none
 }
 ```
 
@@ -177,9 +177,9 @@ it sits on an axis it is not filling. They are separate questions because a
 trinket that fills still needs somewhere to sit when there is nothing to fill.
 
 `halign`'s seven values are stated against a direction unless spelled optically:
-`textbegin` `textend` follow the trinket's own text, `layoutbegin` `layoutend`
-follow the container, `center` sits in the middle, and `opticalleft`
-`opticalright` name a physical side that nothing moves.
+`textnatural` `textopposite` follow the trinket's own text, `layoutnatural`
+`layoutopposite` follow the container, `center` sits in the middle, and
+`opticalleft` `opticalright` name a physical side that nothing moves.
 
 **`direction`** — `ltr`, `rtl` or `inherit` — sets which side text begins on for
 a trinket and everything below it, and is what those words are resolved against.

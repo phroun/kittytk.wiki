@@ -5,9 +5,9 @@ new panel layout=grid spacing=8 columns={
 	new band id=labels
 	new band id=fields stretch=1
 } children={
-	new label caption="Name:" row=0 column=labels halign=textend fill=none
+	new label caption="Name:" row=0 column=labels halign=textopposite fill=none
 	new textinput row=0 column=fields
-	new label caption="Notes:" row=1 column=labels halign=textend fill=none
+	new label caption="Notes:" row=1 column=labels halign=textopposite fill=none
 	new editor row=1 column=fields row_span=2
 }
 ```
@@ -82,7 +82,7 @@ new panel layout=grid direction=rtl columns={
 	new band id=labels
 	new band id=fields stretch=1
 } children={
-	new label caption="שם:" row=0 column=labels halign=textend fill=none
+	new label caption="שם:" row=0 column=labels halign=textopposite fill=none
 	new textinput row=0 column=fields
 }
 ```
