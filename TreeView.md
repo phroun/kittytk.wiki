@@ -25,6 +25,7 @@ t=new treeview caption="Name" showheader treelines columns={
 | `caption` | string | — | Header caption over the key (tree) column. |
 | `columns` | collection | — | The columns the rows are read across, left to right. |
 | `descending` | flag | `false` | Sort direction indicator points down. |
+| `display` | string | — | Field the key (tree) column reads, for a declared source. |
 | `editable` | flag | `false` | The key (tree) column joins the row editor (edits the item caption). |
 | `fit_width` | flag | `true` | Squeeze columns to the width (no horizontal scrolling). |
 | `fixed_begin` | int | `0` | Visible columns pinned outside horizontal scrolling, counted from where the run begins. |
@@ -38,7 +39,9 @@ t=new treeview caption="Name" showheader treelines columns={
 | `showkey` | flag | `true` | Show the key (tree) column first. |
 | `sorted` | flag | `false` | Show the sort indicator. |
 | `sortedby` | int | `-1` | Sort column: -1 = the key column, else a column index. |
+| `source` | string | — | Where the rows come from: source:<name>, or a bundle key. |
 | `treelines` | flag | `false` | Connector lines in the indent space; leaf items get a glyph too. |
+| `trouble` | flag | `true` | Draw a refusal as a line of its own, under the header and above the rows. |
 <!-- /ktkdoc -->
 
 Plus the [common properties](Common-Properties).
@@ -68,6 +71,7 @@ Plus the [common properties](Common-Properties).
 |---|---|---|
 | `trinket` | uint | The tree's object ID. |
 | `item` | uint | The edited item. |
+| `key` | string | The edited RECORD's identity, for a declared source; empty for a tree's own items. |
 | `column` | int | Index of the edited column. |
 | `value` | string | The committed cell text. |
 
@@ -87,6 +91,16 @@ Plus the [common properties](Common-Properties).
 | `sorted` | flag | Set while a sort is in force. |
 | `sortedby` | int | Index of the column sorted on. |
 | `descending` | flag | Set when the sort runs high to low. |
+
+**`trouble`** — Something this tree asked for was refused — a source it named, or a scope of it. The tree goes on showing what it has.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `trinket` | uint | The tree's object ID. |
+| `text` | string | Why, in the words of whoever refused it. |
+| `at` | int | The row it was asking about, or -1 where it was asking about none. |
+| `decision` | uint | The decision to answer about THIS refusal: `do <id> deny` and the tree draws no line, because you have shown the reader yourself; `do <id> allow` and it draws its own. Answer promptly — the line waits, and appears anyway shortly if nothing comes. `trouble=false` is the same thing said once about every refusal. |
+| `within` | uint | How many milliseconds the tree will wait for the answer before drawing its own line. Short: this is a line on a screen, not a question for a person. |
 <!-- /ktkdoc -->
 
 ## The three parts

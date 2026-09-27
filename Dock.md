@@ -73,7 +73,7 @@ The round trip is:
 1. `minimize` arrives from the pane, carrying `window` and `title`.
 2. The client adds an entry: `set d children={ new dockentry caption=… window=… }`.
 3. The user clicks it, and `click` arrives carrying that `window`.
-4. The client restores it: `set p restore=<window>`, and destroys the entry.
+4. The client restores it: `do p restore window=<window>`, and destroys the entry.
 
 Which means the dock is a general list of standing-for-a-window entries
 rather than an MDI accessory. Anything an application wants represented that

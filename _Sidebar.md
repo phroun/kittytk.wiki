@@ -14,6 +14,7 @@
 [[Object Model]]
 [[Properties and Values]]
 [[Events]]
+[[Decision]]
 [[Templates and Aliases]]
 [[Common Properties]]
 [[Direction and Alignment]]

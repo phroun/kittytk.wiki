@@ -17,9 +17,13 @@ l=new listview items={
 <!-- ktkdoc:props listview -->
 | Property | Type | Default | Meaning |
 |---|---|---|---|
+| `display` | string | — | The record field shown in each row. |
 | `items` | collection | — | The rows in the list. |
 | `ledger` | flag | `false` | Alternate non-selected rows in the ledger colors. |
 | `selected` | int | `-1` | Selected row index (-1 = none). |
+| `source` | string | — | Where the rows come from: source:<name>, or a bundle key. |
+| `trouble` | flag | `true` | Draw a refusal as a line of its own, above the rows. |
+| `value` | string | — | The record field a row stands for, where it is not the one shown. |
 <!-- /ktkdoc -->
 
 Plus the [common properties](Common-Properties).
@@ -33,6 +37,7 @@ it.
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `caption` | string | — | Row or node display text. |
+| `editable` | flag | `true` | Whether this row joins the row editor; !editable holds one row out of a column that is otherwise editable. |
 | `expanded` | flag | `false` | Node expanded (tree nodes). |
 | `items` | collection | — | Nested items, which make this one a tree node. |
 <!-- /ktkdoc -->
@@ -59,6 +64,16 @@ Being virtual, `item` takes none of the [common properties](Common-Properties)
 |---|---|---|
 | `trinket` | uint | The list's object ID. |
 | `selected` | int | Index of the newly selected row, or -1 for none. |
+
+**`trouble`** — Something this list asked for was refused — a source it named, or a scope of it. The list goes on showing what it has.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `trinket` | uint | The list's object ID. |
+| `text` | string | Why, in the words of whoever refused it. |
+| `at` | int | The row it was asking about, or -1 where it was asking about none. |
+| `decision` | uint | The decision to answer about THIS refusal: `do <id> deny` and the list draws no line, because you have shown the reader yourself; `do <id> allow` and it draws its own. Answer promptly — the line waits, and appears anyway shortly if nothing comes. `trouble=false` is the same thing said once about every refusal. |
+| `within` | uint | How many milliseconds the list will wait for the answer before drawing its own line. Short: this is a line on a screen, not a question for a person. |
 <!-- /ktkdoc -->
 
 `change` is the selection moving — by arrow key, by click, or by an

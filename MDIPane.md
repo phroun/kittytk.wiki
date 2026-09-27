@@ -21,15 +21,8 @@ sub p active
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `background_char` | string | — | Background fill character |
-| `cascade` | flag | — | Cascade the hosted windows |
 | `children` | collection | — | The windows this pane hosts, and one trinket behind them. |
-| `minimize` | int | — | Minimize a hosted window by id |
-| `next` | flag | — | Activate the next window |
 | `pattern` | flag | `false` | Draw a pattern background |
-| `prior` | flag | — | Activate the prior window |
-| `remove` | int | — | Close a hosted window by id |
-| `restore` | int | — | Restore a hosted window by id |
-| `tile` | flag | — | Tile the hosted windows |
 <!-- /ktkdoc -->
 
 Plus the [common properties](Common-Properties).
@@ -70,58 +63,61 @@ Plus the [common properties](Common-Properties).
 | `title` | string | The window's title. |
 <!-- /ktkdoc -->
 
-## Some of those properties are verbs
+## Some of those are verbs, not properties
 
 Most of this table is not state. `tile`, `cascade`, `next`, `prior`,
 `restore`, `minimize` and `remove` are **actions**: writing one makes
 something happen, and there is nothing to read back afterwards.
 
+So they are not properties, and they are not written with `set`. There is no
+"is it tiled" to ask for, and a spelling that reads like state invites the
+question. They are `do` statements:
+
+```
+do p tile
+do p cascade
+do p next
+```
+
 They come in two shapes.
 
-**Flag actions** — `tile` `cascade` `next` `prior` — act on the pane as a
-whole and are written bare:
+**Actions about the pane** — `tile` `cascade` `next` `prior` — act on the
+whole of it and take nothing.
 
-```
-set p tile
-set p cascade
-set p next
-```
-
-They take the flag spelling and only the flag spelling. A value is an error,
-even the obvious one:
-
-```
-set p tile=1
-  ->  tile: expected a flag
-```
-
-`!tile` parses and does nothing at all — negating an action asks for the
-action not to happen, which is the same as not writing it. It is never
-useful, but it is not an error either.
-
-**Id-directed actions** — `restore` `minimize` `remove` — name a window. The
-number is one the reply gave you; see below for getting it:
+**Actions about one window** — `restore` `minimize` `remove` — name which,
+with `window=`. The number is one the reply gave you; see below for getting
+it:
 
 <!-- ktkdoc:noexec -->
 ```
-set p minimize=1042
-set p restore=1042
-set p remove=1042
+do p minimize window=1042
+do p restore window=1042
+do p remove window=1042
 ```
 
 A window that is not in this pane is rejected rather than ignored:
 
 ```
-set p restore=9999
+do p restore window=9999
   ->  restore: no window 9999 in this pane
 ```
 
-And these take an integer only — the bare flag spelling is an error, which is
-the mirror of the rule above:
+The id has to be an object id, and it has to be there at all:
 
 ```
-set p restore
-  ->  restore: expected an integer
+do p restore window=big
+  ->  restore: window= expects an object id
+
+do p restore
+  ->  restore: expected window=
+```
+
+And a word this pane does not know is refused rather than ignored, so a
+misspelling is answered:
+
+```
+do p tilt
+  ->  an mdipane does nothing called "tilt"
 ```
 
 ## Getting the window ids
@@ -224,7 +220,7 @@ does not report its own closing — the pane does.
 Driving the pane from the wire raises nothing:
 
 ```
-set p minimize=1042
+do p minimize window=1042
   ->  the window minimizes, and no minimize event arrives
 ```
 

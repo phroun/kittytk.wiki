@@ -23,7 +23,7 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 ## Protocol
 
-[[Protocol Overview]] | [[Object Model]] | [[Properties and Values]] | [[Events]]
+[[Protocol Overview]] | [[Object Model]] | [[Properties and Values]] | [[Events]] | [[Decision]]
 
 [[Templates and Aliases]]
 

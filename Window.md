@@ -49,6 +49,14 @@ w=new window title="My App" width=480 height=288 main children={
 | Field | Type | Meaning |
 |---|---|---|
 | `window` | uint | The closed window's object ID. |
+
+**`window_closing`** — The window is closing and has NOT closed: the application decides whether it may, because it is the only one that knows there is unsaved work. Subscribing is what makes a close askable at all — a window nobody is listening about closes at once.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `window` | uint | The window asking. |
+| `decision` | uint | The decision to answer: `do <id> allow` and it closes, `do <id> deny` and it stays. Answer inside `within`, or say `do <id> waiting` while a person reads a dialog — not because deciding must be quick, but because the display cannot tell an application that is still thinking from one that is never going to answer. Past that it asks the person whether to force the window closed, and says which application did not respond. Answering, even to say `deny`, is what keeps your name out of that dialog. |
+| `within` | uint | How many milliseconds the display will wait for the answer. Putting your own question in front of somebody takes longer than this: send `do <id> waiting` every half of it while your dialog is up, and the display goes on waiting instead of asking whether to force the window closed. |
 <!-- /ktkdoc -->
 
 `window_closed` carries a `window` field rather than the `trinket` field the

@@ -131,7 +131,7 @@ set c checked
 
 The client that sent the `set` already knows what it did; echoing it back
 would only invite a loop. **Events report what the user did.** This holds
-across the toolkit — a wire-driven `set p minimize=…` on an
+across the toolkit — a wire-driven `do p minimize window=…` on an
 [MDIPane](MDIPane), a wire-driven `expanded` on a [TreeView](TreeView)
 branch, a wire-driven `value` on an [Editor](Editor) — none of them echo.
 

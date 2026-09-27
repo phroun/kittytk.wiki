@@ -16,6 +16,7 @@ new button caption="Cancel" !enabled acc_name="Cancel and close"
 | `column_span` | int | `1` | How many grid columns this child covers. |
 | `column_units` | units | `inherited` | Horizontal unit divisions within one character cell. |
 | `direction` | `inherit` \| `ltr` \| `rtl` | `inherit` | Side text begins on and a row runs from, here and below; inherit takes it from the container. |
+| `elide` | `end` \| `middle` \| `start` \| `off` | `end` | Where text too long for its room is cut: end (default), middle, start, or off to leave it whole. |
 | `enabled` | flag | `true` | Whether the trinket accepts input. |
 | `fg` | color | `inherited` | Text/foreground color (named or "#rrggbb"). |
 | `fill` | `none` \| `h` \| `v` \| `both` | `both` | Which axes this item grows to fill the space it is given. |
