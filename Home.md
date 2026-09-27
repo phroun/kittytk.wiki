@@ -27,7 +27,7 @@ A cross-platform, language neutral trinket kit for User Interfaces with equal su
 
 [[Templates and Aliases]]
 
-[[Common Properties]] | [[Introspection]] | [[Transports and Security]]
+[[Common Properties]] | [[Direction and Alignment]] | [[Introspection]] | [[Transports and Security]]
 
 [[Go Client]] | [[Python Client]] | [[C Client]]
 
